@@ -1,21 +1,21 @@
 # 康熙楷 KangXi Kai 交接文档（HANDOVER）
 
 > 文档ID：`KX-HO-001`｜状态：生效｜归属：主会话｜生效：`2026-12-01`
-> 更新：`2026-12-01 07:30`｜更新者：DSH 编码会话（W1 整改）｜session_type：编码
+> 更新：`2026-12-01 07:55`｜更新者：DSH 编码会话（W1 整改）｜session_type：编码
 > session-id：`dsh-w1-kangxizidian-20261201`｜goal：W1 非代码整改闭环（P1/P2 文档项）｜下一步执行者：主会话/编码会话
 > audit-round：`W1/r01`｜audit-baseline：`/Users/wainshine/newAI/yiAgent/reports/w1-dispatch/kangxizidian.md`（治理仓只读）
 > known_gaps：D23 内容判据待 owner；empty_assign 1,172；缺件 19 字/20 组件；隔离 9 字；100 字签核；09–11/13 卷锚点；DATA 许可细节
-> 关联：[README](./README.md)、[project.md](./project.md)、[CHANGELOG](./CHANGELOG.md)、[CONTRACTS](./CONTRACTS.md)、[AGENTS](./AGENTS.md)
+> 关联：[README](./README.md)、[project.md](./project.md)、[CHANGELOG](./CHANGELOG.md)、[CONTRACTS](./CONTRACTS.md)、[AGENTS](./AGENTS.md)、[W1 审计回执](./audit/r01/AUDIT-RECEIPT.md)
 
 ## 1. 状态快照
 
 | 项 | 值 |
 |---|---|
 | 当前版本 | `2.6.4`（唯一源：[`VERSION`](./VERSION)；SemVer，不带 `v`） |
-| Git 分支 / HEAD | `main` / 本文件所在提交（W1 交付提交；以回执 `audit/r01/AUDIT-RECEIPT.md` 的交付 HEAD 为准） |
+| Git 分支 / HEAD | `main` / 本文件所在提交（W1 交付提交；以 [`audit/r01/AUDIT-RECEIPT.md`](./audit/r01/AUDIT-RECEIPT.md) §5.5 的交付 HEAD 验证为准） |
 | 未提交改动 | 无（`git status --porcelain` 为空） |
 | 版本域 | 产品版本（字体发布） |
-| 最近一次验证 | W1 治理审计 **P0=0 / P1=0 / P2=0**；`check_handover.py` 通过；`2026-12-01` |
+| 最近一次验证 | W1 治理审计 **P0=0 / P1=0 / P2=0 / P3=0**；`check_handover` 不合格 0；`verify_release` **PASS**（38 files）；`2026-12-01` |
 | 已知失败/报错 | 无；本会话**未重跑** `font_build`/`fast_gate`/`release_gate`（W1 不改代码/数据） |
 | 后台任务 | 无 |
 | 环境状态 | `.venv` 就绪；`work/` 输入约 41 GB 在本机；`康熙字典/` PDF 约 12 GB 不入库；`.git` 约 2.6 MB |
@@ -26,7 +26,7 @@
 
 1. `.git` 从 12.23 GiB 降到 2.6 MB：清理 20 个 unreachable PDF blob（12.23 GiB）及仅存于 reflog 的 4 个旧提交；main 历史 92 个提交与 3 个 tag 不变；备份在 `/tmp/kangxizidian-dotgit-backup-20261201`（验证后可由 owner 删除）。
 2. 新增根入口文档 [`HANDOVER.md`](./HANDOVER.md)、[`CHANGELOG.md`](./CHANGELOG.md)、[`CONTRACTS.md`](./CONTRACTS.md)、[`project.md`](./project.md) 与版本唯一源 [`VERSION`](./VERSION)。
-3. 复核 W1 派发单 P0/P1/P2 并逐条留证；P1 X-9 与 5 项 P2 文档项闭环，治理仓待办登记在回执 `audit/r01/AUDIT-RECEIPT.md` §5.4（本会话最后一批生成）。
+3. 复核 W1 派发单 P0/P1/P2 并逐条留证；P1 X-9 与 7 项 P2 文档项闭环，治理仓待办登记在 [`audit/r01/AUDIT-RECEIPT.md`](./audit/r01/AUDIT-RECEIPT.md) §5.4。
 
 ## 2. 待办
 
@@ -58,7 +58,7 @@
 
 | 症状 | 触发条件 | 原因 | 规避/解决 | 状态 |
 |---|---|---|---|---|
-| `.git` 12 GB，clone/备份极慢 | 仓库长期提交/删除大 PDF | 20 个 unreachable blob（12.23 GiB）只被 reflog 里的 4 个旧提交引用 | 先备份 `.git`，再 `git reflog expire --expire=now --all` + `git gc --prune=now`；证据见 `audit/r01/AUDIT-RECEIPT.md` §3 X-9 | 已修 |
+| `.git` 12 GB，clone/备份极慢 | 仓库长期提交/删除大 PDF | 20 个 unreachable blob（12.23 GiB）只被 reflog 里的 4 个旧提交引用 | 先备份 `.git`，再 `git reflog expire --expire=now --all` + `git gc --prune=now`；证据见 [`audit/r01/AUDIT-RECEIPT.md`](./audit/r01/AUDIT-RECEIPT.md) §3 X-9 | 已修 |
 | 只跑 `git gc --prune=now` 体积不降 | reflog 仍指向旧提交 | reflog 也是可达性根 | 先 expire reflog；不要 `git rm --cached` 或重写历史 | 已修 |
 | `install_hooks.sh kangxizidian` 相对路径报 `cd: yiAgent/scripts` | 在 `newAI` 根执行 | 脚本先切到目标仓再解析自身相对路径 | 用绝对路径：`bash /Users/wainshine/newAI/yiAgent/scripts/install_hooks.sh /Users/wainshine/newAI/kangxizidian`；已登记治理仓 bug | 规避中 |
 | README/文档版本号与 `VERSION` 漂移 | 手写版本展示副本 | 之前无唯一源 | 以 [`VERSION`](./VERSION) 为准；发版同批改展示副本；治理 `registry.version_source` 待改 | 规避中 |
@@ -90,10 +90,10 @@ test "$(du -sm .git | awk '{print $1}')" -lt 1024 && echo GIT_SIZE_OK
 
 | 验证项 | 命令 | 期望结果 | 上次结果 |
 |---|---|---|---|
-| 治理审计 | `audit_projects.py --projects kangxizidian` | `P0=0 P1=0 P2=0`，退出 0 | `2026-12-01` 待终验（见回执） |
-| 交接文档 | `check_handover.py --projects kangxizidian` | 不合格 0，退出 0 | `2026-12-01` 待终验 |
+| 治理审计 | `audit_projects.py --projects kangxizidian` | `P0=0 P1=0 P2=0 P3=0`，退出 0 | `2026-12-01` 通过（issue 0，A0） |
+| 交接文档 | `check_handover.py --projects kangxizidian` | 不合格 0，退出 0 | `2026-12-01` 通过（0 不合格） |
 | 仓库体积 | `du -sh .git` | 小于 1 GB | `2026-12-01` 通过（2.6 MB） |
-| 发布包终验 | `verify_release.py --dir ... --zip ... --finalize-json ...` | 退出 0，SHA/zip/FINALIZE 一致 | 本会话执行后回填 |
+| 发布包终验 | `verify_release.py --dir ... --zip ... --finalize-json ...` | 退出 0，SHA/zip/FINALIZE 一致 | `2026-12-01` 通过（`VERIFY PASS`，38 files，zip sha `82dc5b…`） |
 
 > 本会话只做 W1 文档/仓库整改，**没有**重新构建字体或重跑全闸；发布包仍为 2026-11-15 finalize 的 v2.6.4。
 > 若要复核字形数字，按 `docs/PROJECT-STATE.md` §5 跑 `font_qa`/`fast_gate`，不要复用旧扫描（sidecar 会 fail-closed）。
@@ -112,7 +112,7 @@ test "$(du -sm .git | awk '{print $1}')" -lt 1024 && echo GIT_SIZE_OK
 
 ## 交接自检（结束会话前逐项确认）
 
-- [x] 第 1 节时间、版本、分支、验证结果是本次真实运行结果（见 `audit/r01/AUDIT-RECEIPT.md`）。
+- [x] 第 1 节时间、版本、分支、验证结果是本次真实运行结果（见 [`audit/r01/AUDIT-RECEIPT.md`](./audit/r01/AUDIT-RECEIPT.md)）。
 - [x] 第 2 节 P0 为空；P1 已写明 owner 决策阻塞。
 - [x] 新踩的坑（`.git` 清理、hook 绝对路径、版本源）已写入第 3.2 节。
 - [x] 第 4 节命令复制即可运行；不含未定义变量。

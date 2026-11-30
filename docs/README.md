@@ -21,7 +21,7 @@
 | 使用者（安装/使用字体） | 根 `../README.md` |
 | 新接手的开发者（30 分钟） | `README.md`（本页）→ `LAYOUT.md` → `ARCHITECTURE.md` → `METHOD.md` → `PROJECT-STATE.md` → `PIPELINE.md` |
 | 发布/发版 | + `WORKFLOW.md` → `reference/RELEASE-METRICS.md` → `releases/v<ver>/` |
-| 审计 | + `audit/` 顶层（W1 回执 `r01`）、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
+| 审计 | + [W1 审计回执](../audit/r01/AUDIT-RECEIPT.md)、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
 
 ## 二、文档地图（分层：必读 / 权威 / 工作 / 参考 / 发布 / 历史）
 
