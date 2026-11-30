@@ -182,6 +182,9 @@ release/KangXiKai-vX.Y.Z.FINALIZE.json  # 包外 detached 终验：sha_final_ok/
 release/KangXiKai-vX.Y.Z.zip.sha256     # 实际分发 zip 的 sha256（一行 shasum 格式）
 ```
 
+> `CHANGELOG.md` 在仓库根维护（DOC-05 唯一入口），**不随包分发**；每版发版时与
+> `VERSION-HISTORY.md` 同批追加（§10bis）。
+
 > **§8bis finalize 证据链（v2.6.3 T4 起）**：`release_gate.py` finalize 为 **staging 原子流程**——
 > 全部写包动作（终版 gate-report / FINALIZE.json / SHA256SUMS / zip）先在同一文件系统的临时目录完成并
 > 全验（SHA 覆盖、目录==zip、doc_check、verify_release），通过后才原子替换包目录与 zip；任一步失败
@@ -223,6 +226,7 @@ release/KangXiKai-vX.Y.Z.zip.sha256     # 实际分发 zip 的 sha256（一行 s
     计划项未完成就顺延到下一个 patch 号发布，不阻塞本系列小版本；
   - **minor（v2.7.0）只留给结构性新增**（如 GAN / 带状扫掠生成回退、字表口径重大变化）；
   - 候选不占版本号；正式包才递增。
+- **版本唯一源**：仓库根 `VERSION`（SemVer，不带 `v`）；README/文档/包内展示副本与 `VERSION` 不一致时，以 `VERSION` 为准并修展示副本（治理 `audit_projects.py` 按此校验）。
 
 ---
 
@@ -235,11 +239,12 @@ release/KangXiKai-vX.Y.Z.zip.sha256     # 实际分发 zip 的 sha256（一行 s
 
 ## 10bis 每版必须留下的记录（防失忆）
 
-每完成一个候选/正式版本，必须同时产出以下三样，缺一不发版：
+每完成一个候选/正式版本，必须同时产出以下四样，缺一不发版：
 
 1. `docs/VERSION-HISTORY.md` 追加一行：版本 / 日期 / 类型（探索/结构/修补/材料）/ 本版变更 / 章节目录 / 现状；
-2. `work/changesets/cs-<id>.jsonl`：本版变更集（scope/root_cause/fix/verification，见 §2）；
-3. `work/lead/version-artifacts-v<ver>.jsonl`：本版涉及的 mapping/scan/字形/复核文件清单
+2. `CHANGELOG.md` 追加一行摘要：只写用户/下游可感知的变化（DOC-05 唯一入口；与 VERSION-HISTORY 同批）；
+3. `work/changesets/cs-<id>.jsonl`：本版变更集（scope/root_cause/fix/verification，见 §2）；
+4. `work/lead/version-artifacts-v<ver>.jsonl`：本版涉及的 mapping/scan/字形/复核文件清单
    （路径 + sha256 或 大小+mtime），供未来判断「这一版的痕迹是什么」。
 
 另：发布包 `build_recipe.json` 必须记录 `git_commit / git_dirty / cache_tag / 扫描数字来源`。

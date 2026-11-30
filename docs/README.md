@@ -1,7 +1,18 @@
-# docs/ 文档地图（2026-11-14）
+# docs/ 文档地图（2026-12-01）
 
 > 先看这一页，再按「必读顺序」读。**docs/ 里 90% 的文件不需要使用者看**：
 > 用户只需要根 `README.md`；接手/审计者看下面「必读 5 个」；其余按需查。
+
+## 零、仓库根入口（不在 docs/，先看）
+
+| 文件 | 定位 |
+|---|---|
+| `../HANDOVER.md` | **当前状态/待办/坑/验证命令/下一步**；每次会话结束更新 |
+| `../CHANGELOG.md` | 用户/下游可感知变更（DOC-05 唯一入口；发版同批追加） |
+| `../CONTRACTS.md` | 发布包契约（输入/输出/不变量/失败模式） |
+| `../project.md` | 规格指针（目标/架构/管线/成功判据） |
+| `../VERSION` | 版本唯一源（当前 `2.6.4`；SemVer，不带 `v`） |
+| `../AGENTS.md` | Agent 入口约束与提交规范（GIT-12） |
 
 ## 一、用户该看哪几个（按角色）
 
@@ -10,7 +21,7 @@
 | 使用者（安装/使用字体） | 根 `../README.md` |
 | 新接手的开发者（30 分钟） | `README.md`（本页）→ `LAYOUT.md` → `ARCHITECTURE.md` → `METHOD.md` → `PROJECT-STATE.md` → `PIPELINE.md` |
 | 发布/发版 | + `WORKFLOW.md` → `reference/RELEASE-METRICS.md` → `releases/v<ver>/` |
-| 审计 | + `reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
+| 审计 | + `audit/` 顶层（W1 回执 `r01`）、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
 
 ## 二、文档地图（分层：必读 / 权威 / 工作 / 参考 / 发布 / 历史）
 
@@ -87,6 +98,7 @@
 
 ## 四、新增文档放哪
 
+- 根入口文档（交接/变更/契约/规格/版本）→ 仓库根，并同步本页「零」；
 - 现行文档 → `docs/` 根，并更新本页地图；
 - 查阅/工具型 → `docs/reference/`；
 - 计划 → `docs/plans/`；

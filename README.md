@@ -7,7 +7,7 @@
   <img src="docs/images/specimen.png" width="920" alt="KangXi Kai specimen">
 </p>
 
-> **状态：v2.6.4（2026-11-15）** —— 17,006 个真实字头字形，全部取自刻本真迹，无生成字。
+> **状态：v2.6.4（2026-11-15；版本唯一源 [`VERSION`](VERSION)）** —— 17,006 个真实字头字形，全部取自刻本真迹，无生成字。
 > 本项目为**字头精选集**（非全字库）；覆盖、限制与发布条件见
 > [覆盖范围](#覆盖范围与限制) 与 [docs/releases/v2.6.4/KNOWN-DEBTS.md](docs/releases/v2.6.4/KNOWN-DEBTS.md)。
 > v2.6.4 修正「字」mapping 选错源框、4 个古文异体标签（凔/濬/眞/䞯）；「字」并非 prune 误删（见 ERRATA E43）。
@@ -155,6 +155,11 @@ kangxizidian/
 
 | 文档 | 内容 |
 |---|---|
+| [HANDOVER.md](HANDOVER.md) | **当前状态/待办/坑/验证命令/下一步**（接手先读） |
+| [CHANGELOG.md](CHANGELOG.md) | 用户/下游可感知变更（DOC-05 唯一入口） |
+| [CONTRACTS.md](CONTRACTS.md) | 发布包契约（输入/输出/不变量/失败模式） |
+| [project.md](project.md) | 规格指针（目标/架构/管线/成功判据） |
+| [VERSION](VERSION) | 版本唯一源（当前 `2.6.4`） |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | **项目架构 / 文件夹层级 / 依赖方向 / 新增文件放哪里** |
 | [docs/METHOD.md](docs/METHOD.md) | 技术路线（可读版） |
 | [docs/LAYOUT.md](docs/LAYOUT.md) | **原书版式、切分与选用规则**（2×2 字头 / 版框界行 / pre-cut / D15） |
