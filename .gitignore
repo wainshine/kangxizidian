@@ -42,3 +42,13 @@ venv/
 data/ref/kangxi-dictionary/*
 !data/ref/kangxi-dictionary/LICENSE
 /data/ref/kangxi-dictionary
+
+# === 凭据 / 本地环境（GIT-01 第⑥层；只写文件名模式，不写值）===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*.json
