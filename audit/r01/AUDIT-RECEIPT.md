@@ -3,7 +3,7 @@
 > 回执ID：`RCPT-KX-20261201-01`｜对应报告：`yiAgent/reports/w1-dispatch/kangxizidian.md`（W1 派发单 v3.1.0，治理仓只读）
 > 审计轮次：`W1/r01`｜整改执行：DSH 编码会话（lead）｜回执提交：`2026-12-01`｜复验状态：待复验
 > 整改基线：`49fee8cd29d7722f72628a9f976cdeaa7a98d9d2`（W1 开工，main 干净）
-> 当前 HEAD：`3c7c71b`（回执提交前）｜交付 HEAD：本回执所在提交（自指；见 §5.5）
+> 当前 HEAD：`bc81c03`（初始回执提交）｜交付 HEAD：本回执所在提交（自指；见 §5.5）
 > 范围：W1 非代码整改（文档/仓库/契约/版本源/门禁文档）；**不改业务代码、不改业务数据、不移动/删除数据**。
 
 ## 1. 整改总览
@@ -181,7 +181,7 @@ requirements：未创建（按派发单“勿造空壳”；A0 不要求）
 ### 5.2 环境差异与过程说明
 
 - 治理仓当前实际 HEAD 为 `25d079f`（用户消息写 `e88a5c5`），本会话只读使用，未改治理仓。
-- 首次运行 `audit_projects.py --no-write` 仍写入了治理仓 `reports/audit-20261201.md`（未跟踪）；已删除并复核治理仓 `git status` 干净。后续统一加 `--json-out /tmp/... --md-out /tmp/...`，不再写治理仓。
+- `audit_projects.py` 的 `--no-write` 在同时给 `--json-out/--md-out` 时仍会写治理仓 `reports/audit-*.md`（本会话产生 `reports/audit-20261201.md`、`reports/audit-20261201-070828.md`）；两次均已删除，治理仓 `git status` 复核干净。后续只跑不带输出路径的 `--no-write`（只打印摘要）；工具缺陷登记 §5.4 G-3。
 - `check_handover` 在整改中途曾报 “HANDOVER 早于最近一次提交” 的 freshness 警告；最终回执提交同批刷新 HANDOVER，交付后复跑应无该警告（见 §5.5）。
 - 本会话**未重跑** `font_build`/`fast_gate`/`release_gate`（W1 不改代码/数据）；只跑只读的 `verify_release` 复核 v2.6.4 包完整性。
 
@@ -201,7 +201,7 @@ requirements：未创建（按派发单“勿造空壳”；A0 不要求）
 |---|---|---|---|
 | G-1 | `yiAgent/registry/projects.yaml` kangxizidian `version_source` | 改为 `VERSION`（当前 2.6.4），并同步 `check_drift` | 现值为 `"README 标题（待建 VERSION）"`；本仓已建 `VERSION` |
 | G-2 | `yiAgent/scripts/audit_projects.py` `detect_version_sources` | 接受 `release/*/FINALIZE.json`、`docs/releases/` 作为版本证据 | E-P2-06 ours 段；当前只认 VERSION/package/pyproject |
-| G-3 | `yiAgent/scripts/audit_projects.py --no-write` | 修“`--no-write` 仍写 MD 报告”或明确 `--md-out` 必填 | 实测产生 `reports/audit-20261201.md`（已删除） |
+| G-3 | `yiAgent/scripts/audit_projects.py` 的 `--no-write` | 修/文档化：`--no-write` 与 `--json-out`/`--md-out` 同用时仍写 `reports/audit-*.md`（`write_reports` 条件）；外部只读审计应只跑不带输出路径的 `--no-write` | 实测产生 2 个未跟踪报告，已删除 |
 | G-4 | `yiAgent/scripts/install_hooks.sh` | 修相对路径调用：`bash yiAgent/scripts/install_hooks.sh kangxizidian` 会 `cd` 后找不到 `yiAgent/scripts` | 本次改用绝对路径才成功；建议先算 `SCRIPT_DIR` 再 `cd` |
 | G-5 | `yiAgent/docs/01-文档体系` DOC-08 / audit `docs_head` | 确认业务仓是否要求 META-02 文档头；派发单 0/31 与当前 skip 不一致 | M-P2-4；如要求，另开 >20 文件批次（需 owner 批准） |
 | G-6 | `yiAgent/scripts/check_test_gate.py` | M-P2-2 复核：当前已 ✅（`scripts/content_loss_gate.py`） | 派发单“治理仓待办”可在 registry 回写“已消项” |
