@@ -3,7 +3,7 @@
 > 回执ID：`RCPT-KX-20261201-01`｜对应报告：`yiAgent/reports/w1-dispatch/kangxizidian.md`（W1 派发单 v3.1.0，治理仓只读）
 > 审计轮次：`W1/r01`｜整改执行：DSH 编码会话（lead）｜回执提交：`2026-12-01`｜复验状态：待复验
 > 整改基线：`49fee8cd29d7722f72628a9f976cdeaa7a98d9d2`（W1 开工，main 干净）
-> 当前 HEAD：`66fd59e`（回执修订前；初始回执提交 `bc81c03`）｜交付 HEAD：本回执所在提交（自指；见 §5.5）
+> 当前 HEAD：`f18b56b`（本次收口前；初始回执提交 `bc81c03`）｜交付 HEAD：本回执所在提交（自指；见 §5.5）
 > 范围：W1 非代码整改（文档/仓库/契约/版本源/门禁文档）；**不改业务代码、不改业务数据、不移动/删除数据**。
 
 ## 1. 整改总览
@@ -182,6 +182,7 @@ requirements：未创建（按派发单“勿造空壳”；A0 不要求）
 
 - 治理仓当前实际 HEAD 为 `25d079f`（用户消息写 `e88a5c5`），本会话只读使用，未改治理仓。
 - 治理仓 `reports/` 中出现本次审计产生的未跟踪报告（`reports/audit-20261201*.md`）；已在交付前全部删除，治理仓 `git status` 复核干净。后续验证统一加 `--reports-dir /tmp/...`，避免写入治理仓；工具行为登记 §5.4 G-3。
+- HANDOVER §4 的审计命令已改为 `--reports-dir /tmp/kangxi-audit-reports --force`（不再使用 `--no-write` + 显式输出组合），后续按该命令复验不会写治理仓。
 - `check_handover` 在整改中途曾报 “HANDOVER 早于最近一次提交” 的 freshness 警告；最终回执提交同批刷新 HANDOVER，交付后复跑应无该警告（见 §5.5）。
 - 本会话**未重跑** `font_build`/`fast_gate`/`release_gate`（W1 不改代码/数据）；只跑只读的 `verify_release` 复核 v2.6.4 包完整性。
 
@@ -216,7 +217,7 @@ git log -1 --format=%H -- audit/r01/AUDIT-RECEIPT.md
 git rev-parse HEAD
 ```
 
-两命令输出的完整哈希必须相同，且 `audit/r01/AUDIT-RECEIPT.md` 是最后一笔提交所改文件。本回执在 `958ce13`、`66fd59e` 做过两次勘误（审计工具报告写入说明），最终版本为本提交；勘误不改变任何问题状态/证据。
+两命令输出的完整哈希必须相同，且 `audit/r01/AUDIT-RECEIPT.md` 是最后一笔提交所改文件。本回执在 `958ce13`、`66fd59e`、`f18b56b` 做过三次修订（审计工具报告写入说明/交接刷新），最终版本为本提交；修订不改变任何问题状态/证据。
 
 ## 6. 审计方复验
 

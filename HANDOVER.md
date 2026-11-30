@@ -72,10 +72,10 @@
 # 1) 环境自检（约 1 秒）
 .venv/bin/python --version
 
-# 2) W1 文档/治理审计（约 10 秒；输出写 /tmp，避免修改治理仓）
+# 2) W1 文档/治理审计（约 10 秒；报告写 /tmp，避免修改治理仓）
 cd /Users/wainshine/newAI
-python3 yiAgent/scripts/audit_projects.py --projects kangxizidian --no-write --fail-on none \
-  --json-out /tmp/kangxi-audit.json --md-out /tmp/kangxi-audit.md
+python3 yiAgent/scripts/audit_projects.py --projects kangxizidian --fail-on none \
+  --reports-dir /tmp/kangxi-audit-reports --force
 python3 yiAgent/scripts/check_handover.py --projects kangxizidian
 
 # 3) 仓库体积（应 <1 GB；当前约 2.6 MB）
