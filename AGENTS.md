@@ -20,7 +20,7 @@
 
 ## 1. 硬性约束（违反即事故）
 
-- **git 写操作**：默认**不要** add/commit/reset/checkout/push；由 owner 本人提交。owner 明确说「提交」时才提交，并写清 commit message。
+- **git 写操作**：**只禁 `pull`/`push`/`reset`/`checkout`/改历史**；本地 `add`/`commit` 允许（作者 `yiAgent` + `AI-Harness`/`AI-Model` trailer）；不要求 GitHub CLI，GitHub Desktop 可用；**pull 不是 commit 前置**（D-032/GIT-08）。review-1213 存量整改在业主授权下可在本地 `main` commit（不 push，D-033）；新编码任务默认 `feat/`/`fix/` 短分支。
 - **禁止专有/商业字体作为依据**（含系统自带宋体/黑体）：全管线唯一参考字体 = **霞鹜文楷（LXGW WenKai，OFL）**，由 `scripts/reffont.py` 统一提供（默认 `work/font/_fonts/LXGWWenKai-Regular.ttf`，不随包分发）；任何脚本不得再新增专有字体路径。
 - **不数孔洞/连通分量评判字形**（D21）：刻本为雕刻常断笔，孔洞缺失/连通分量偏多/碎片都是工艺特征，不是缺陷信号；字形质量由 pre-cut 几何 + `glyph_frame_gate`（线段几何）+ 内容/缺件闸承担。
 - **并发上限**：同时最多 **10 个 worker**，总 CPU ≤ 2000%。多进程脚本必须设 `OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=1`，worker 内 `cv2.setNumThreads(1)`；启动后核对 CPU。默认 `FONT_BUILD_WORKERS=10`。
@@ -109,4 +109,4 @@ FONT_BUILD_WORKERS=10 .venv/bin/python scripts/font_build.py \
 - 一个逻辑批次一个 commit；不得 `amend`/`rebase`/`force push`/重写历史；不得 push 保护分支。
 - 示例：`docs(w1): 补根入口四件套与版本源`；body 列 `M-P1-1 M-P1-2 ...` 与验证命令。
 - 本仓已装 commit-msg + pre-commit hook：`bash /Users/wainshine/newAI/yiAgent/scripts/install_hooks.sh /Users/wainshine/newAI/kangxizidian`；hook 不替代人工 review。
-- 默认仍由 owner 提交；owner 明确说「提交」时才由 agent 提交（见 §1）。
+- 本地 `main` commit 仅限业主授权的 review-1213 整改（D-033）；新编码任务默认 `feat/`/`fix/` 短分支；禁 `push`/`tag`/合 `main`（GIT-08）；本地提交不要求 pull/GitHub CLI（D-032）。

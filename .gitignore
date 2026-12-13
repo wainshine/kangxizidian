@@ -14,11 +14,23 @@ release/
 release-*/
 *.zip
 
-# === 模型 / 检查点 / 大型中间数组 ===
+# === 模型 / 检查点 / 大型中间数组（GIT-01；本项目模型多在 work/models/）===
+models/
+weights/
 *.pt
 *.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.pkl
 *.npy
 *.npz
+
+# === 字体构建产物（构建在 work/、发布在 release/；此处兜底）===
+*.ttf
+*.otf
+*.woff
+*.woff2
 
 # === 训练输入骨架字体（OFL，可自行下载，不入库）===
 data/base/
