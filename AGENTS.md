@@ -29,13 +29,14 @@
 - **字表口径**：headword-only（只收字头真迹，不收注文小字、不补假字形；D15）；字头 = **2×2 小字格块**。
 - **版面排除**：版框/页边黑带/界行必须在**裁切阶段**排除（pre-cut），禁止「切进来再擦」（owner 明令）。
 - **修复纪律**：一类问题一次修（类级）；**禁止单字补丁**；**禁止 restore/overlay 整字拷贝旧字形**（会把旧框线带回）。
-- **代码布局（owner 2026-11-14）**：`scripts/` 顶层只放现行管线（28 个）；一次性脚本从开始就放 `scripts/oneoff/`；数据 provenance 放 `scripts/provenance/`；`_archive/` 只冻结历史、不再作日常归档。禁止把一次性脚本放顶层或用完丢 archive。
+- **代码布局（owner 2026-11-14）**：`scripts/` 顶层只放现行管线（31 个 .py，2026-12-13 实测；清单见 `docs/reference/SCRIPTS.md` §0.1.1）；一次性脚本从开始就放 `scripts/oneoff/`；数据 provenance 放 `scripts/provenance/`；`_archive/` 只冻结历史、不再作日常归档。禁止把一次性脚本放顶层或用完丢 archive。
 - **数字来源**：任何写进文档/报告的数字必须来自闸输出或可复算命令；没有证据就写「待验证」。
 - **发布口径**：候选不进 `release/`；只有**里程碑**才打正式包；正式包必须来自 **clean git tree**，SHA 覆盖 gate-report，finalize 后不再改包内文件。
 
 ## 2. 当前状态（2026-11-15，v2.6.4 已发布）
 
 - **W1 整改（2026-12-01）**：根入口四件套（`HANDOVER`/`CHANGELOG`/`CONTRACTS`/`project.md`）+ `VERSION=2.6.4` + `.git` 12.23GiB→2.6MB 已落地；逐条证据见 `audit/r01/AUDIT-RECEIPT.md`；不改业务代码/数据。
+- **review-1213 自审（2026-12-13）**：补 TST-05 冒烟入口 `scripts/check.sh`；刷新现行状态文档（PIPELINE/DATA/PROJECT-STATE/ARCHITECTURE/METHOD/LAYOUT/PLAN）与脚本清单；回执 `audit/review-1213/AUDIT-RECEIPT.md`；tag 非 annotated 与发布台账缺失登记为待业主项（不改已发布 tag）。
 - **v2.6.4 已发布（2026-11-15）**：`release/KangXiKai-v2.6.4/` + `.zip`；font sha `9740e7aa…`（17,006 字）；修正「字」mapping 选错源框（真字头 03_0007 L，非 prune）与古文异体标签 4 字（凔/濬/眞/䞯）；glyph_diff changed 5 / added 0 / removed 0；内容 0（基线 v2.6.3）、缺件 19/20、empty_assign 1,172、字形框线/框线逃逸 0；fast_gate 8/8 PASS。发布材料 `docs/releases/v2.6.4/`。
 - **v2.6.3 已发布（2026-11-14，历史）**：font sha `2414847b…`；首包撤回/r1 重发；「字」归因已在 v2.6.4 更正为 mapping 选错源框（ERRATA E43），prune 不是根因。
 - 历史基线：**v2.6.2 工程候选**（`work/font/build/KangXiKai-v2.6.2.ttf`，sha `a8bb87d9…`（owner 复核反馈修复 E37 后）；**fast_gate 8/8 PASS**）；**v2.6.2 正式包已出（2026-11-14）**：`release/KangXiKai-v2.6.2/` + `.zip`，font sha `a8bb87d9…`，finalize 17/17 PASS（zip sha 见 `release/RELEASE-INVENTORY.tsv`）；披露阈值：内容 35 / 缺件 165 / empty 1,173 / 框线 0。**v2.6.x = 2.6 系列补丁线**：下一批 **v2.6.5**（BF-61 1,764 框变化 + empty_assign；见 `docs/BACKLOG.md` §10），做不完的计划项顺延 v2.6.6…，不阻塞本系列发版。`release/` 现含 v2.5.8（重构前基线）、v2.6.1（过程版）、**v2.6.2 / v2.6.3 / v2.6.4（正式包）**。
@@ -49,6 +50,9 @@
 ## 3. 最短验证命令
 
 ```bash
+# 冒烟/锚点自检（TST-05；只读，<60 秒；期望 SMOKE PASS）
+bash scripts/check.sh
+
 # 字体 QA（v2.6.4 预期 PASS：同框 0；字形框线由 glyph_frame_gate 管）
 .venv/bin/python scripts/font_qa.py --font work/font/build/KangXiKai-v2.6.4.ttf \
   --manifest work/font/build/manifest_v264.json --outdir /tmp/qa_now

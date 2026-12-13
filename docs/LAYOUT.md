@@ -132,7 +132,7 @@
 
 - ✅ 收：**2×2 小字格块内的字头大字**（刻本真迹墨迹）；
 - ❌ 不收：注文小字（约 1 小字格；源框 max 边 <65px@150dpi 一律视为注文级）、书眉/版心字、版框/界行/页码；
-- ❌ 不补：OCR 补字、补假字形、拿小字顶替大字（D15）；当前发布 **17,005 字全部 provenance=real**；
+- ❌ 不补：OCR 补字、补假字形、拿小字顶替大字（D15）；当前发布（v2.6.4）**17,006 字全部 provenance=real**；
 - ❌ 不做「cmap 全覆盖承诺」：D3 的 21,034 全覆盖作废；发布 cmap = 实际真迹字表；
 - 字表基准：canonical 正集 **42,302 条 / 唯一基本区 16,567 字**；目标覆盖 **10,267/16,567 = 61.97%**；基本区 **10,267/20,992 = 48.91%**；缺口 **6,300**。
 
@@ -190,12 +190,12 @@
 |---|---|---|---|
 | 半版/阅读序 | `build_page_geometry`、`page_frames.page_gutter` | `page_geometry.jsonl` | `page_geometry_gate` |
 | 版框正文区 | `page_frames.detect_content_quads`、`clip_mask_page` | `page_geometry.jsonl`（M/Minv） | `page_geometry_gate`（box in quad） |
-| 2×2 格块 | `font_build.block_for_box`、`make_block_mapping` | `mapping_block_v271.jsonl` | `page_geometry_gate`（块∩quad） |
-| 只收字头 | D15、`provenance/lead_strict_headwords`（历史）、mapping 选用 | manifest v262（17,005，全 real） | `provenance_gate`、`font_qa` |
+| 2×2 格块 | `font_build.block_for_box`、`make_block_mapping` | `mapping_block_v275.jsonl` | `page_geometry_gate`（块∩quad） |
+| 只收字头 | D15、`provenance/lead_strict_headwords`（历史）、mapping 选用 | manifest v264（17,006，全 real） | `provenance_gate`、`font_qa` |
 | pre-cut | `font_build` + `font_norm` + `precut_masks` + bands | `page_line_bands.json`、`page_geometry.jsonl` | `glyph_frame_gate`、`scan_frame_escape` |
 | 归一化 | `font_norm.normalize` | TTF 轮廓 | `font_qa` bbox/EM 检查 |
-| 缺件 | `scan_missing_parts`（E36 复刻链；E40 修复扫描侧 precut fail-open） | `missing_scan_v262.jsonl`（v2.6.2）；E40 重扫 19/20 组件 | 缺件扫描（披露阈值；BF-06 仍 open） |
-| 内容 | `content_loss_gate` | `content-loss-v258-v262.json` | 内容闸（D23 待定） |
+| 缺件 | `scan_missing_parts`（E36 复刻链；E40 修复扫描侧 precut fail-open） | `missing_scan_v264.jsonl`（v2.6.4，19 字/20 组件）；`missing_scan_v262.jsonl`（v2.6.2 历史值 165） | 缺件扫描（披露阈值；残余按 known-debt） |
+| 内容 | `content_loss_gate` | `content-loss-v263-v264.json`（v2.6.4） | 内容闸（D23 待定） |
 
 ---
 
@@ -203,16 +203,16 @@
 
 ```bash
 # 页几何（半版/quad/lattice）
-.venv/bin/python scripts/page_geometry_gate.py --manifest work/font/build/manifest_v262.json \
-  --mapping work/lead/mapping_block_v271.jsonl --geometry work/lead/page_geometry.jsonl \
-  --stats work/font/build/KangXiKai-v2.6.2.build_stats.json
+.venv/bin/python scripts/page_geometry_gate.py --manifest work/font/build/manifest_v264.json \
+  --mapping work/lead/mapping_block_v275.jsonl --geometry work/lead/page_geometry.jsonl \
+  --stats work/font/build/KangXiKai-v2.6.4.build_stats.json
 # 框均匀性/同框/QA
-.venv/bin/python scripts/font_qa.py --font work/font/build/KangXiKai-v2.6.2.ttf \
-  --manifest work/font/build/manifest_v262.json --outdir /tmp/qa_layout
+.venv/bin/python scripts/font_qa.py --font work/font/build/KangXiKai-v2.6.4.ttf \
+  --manifest work/font/build/manifest_v264.json --outdir /tmp/qa_layout
 # 缺件/框线
-.venv/bin/python scripts/scan_missing_parts.py work/font/build/KangXiKai-v2.6.2.ttf \
-  work/font/build/manifest_v262.json /tmp/missing_check.jsonl
-.venv/bin/python scripts/scan_frame_escape.py --manifest work/font/build/manifest_v262.json \
+.venv/bin/python scripts/scan_missing_parts.py work/font/build/KangXiKai-v2.6.4.ttf \
+  work/font/build/manifest_v264.json /tmp/missing_check.jsonl
+.venv/bin/python scripts/scan_frame_escape.py --manifest work/font/build/manifest_v264.json \
   --out /tmp/frame_check.jsonl
 ```
 

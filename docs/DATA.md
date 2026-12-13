@@ -2,16 +2,16 @@
 
 # 数据、许可与校验和
 
-> **现行状态（2026-11-13，v2.6.2 发布候选，E37 后）**：字体 17,005 字形（headword-only 真迹），基本区 10,267/20,992 = 48.91%，目标字表 10,267/16,567 = 61.97%，缺口 6,300；fast_gate **8/8 PASS**；全闸 **9 PASS / 2 FAIL**（披露已知债：缺件 165 / empty_assign 1,173；字形框线 0、框线逃逸 0、内容 18）。
-> 现行构建输入：`work/lead/page_geometry.jsonl`（E30 扩张版）、`work/lead/mapping_block_v271.jsonl`、`work/lead/page_line_bands.json`（27 rect）、`work/font/build/manifest_v262.json`；缓存版本 = 算法 sha8 + geometry sha12 + bands sha12；字体 sha `a8bb87d9…`。
+> **现行状态（2026-12-13，v2.6.4 正式包）**：字体 17,006 字形（headword-only 真迹），基本区 10,268/20,992 = 48.91%，目标字表 10,268/16,567 = 61.98%，缺口 6,299；fast_gate **8/8 PASS**；finalize **19/19 PASS**（披露已知债：缺件 19 字/20 组件 / empty_assign 1,172；字形框线 0、框线逃逸 0、内容 0（基线 v2.6.3））。
+> 现行构建输入：`work/lead/page_geometry.jsonl`（E30 扩张版）、`work/lead/mapping_block_v275.jsonl`（17,006 字）、`work/lead/page_line_bands.json`（27 rect）、`work/font/build/manifest_v264.json`；缓存版本 = 算法 sha8 + geometry sha12 + bands sha12；字体 sha `9740e7aa…`。
 > 构建/闸命令见 `docs/PIPELINE.md` §6；本文 §1 的 14 册 PDF 描述仍准确（00–13，3,869 页，12GB）。
 > **字体许可规则**（沿用馆阁体标准）：禁止把专有/商业字体（含系统宋体/黑体）作为发布依据或参照。全管线唯一参考字体 = **霞鹜文楷（LXGW WenKai，OFL 1.1）**，由 `scripts/reffont.py` 统一提供，默认 `work/font/_fonts/LXGWWenKai-Regular.ttf`（复制自馆阁体项目 vendored 文件，不随发布包分发）。参考字体只用于对比分析，不得用于自动删改字形（D20/D21）。
 >
 > 回答三个问题：每个文件从哪来、能不能用、怎么复现。
 > **待补**：14 册 PDF 的来源信息（影印出版者／扫描者／获取渠道）——待所有者提供，见 §1。
 >
-> **现行项目口径**（2026-11-10）：字表 = canonical 正集 42,302 条 / 唯一基本区字 **16,567**；
-> 发布标准 = headword-only（只收字头真迹，缺口不补假覆盖、留给 GAN），当前发布 v2.4.5：17,126 字形、覆盖 10,348（62.46%）、缺口 6,219。
+> **现行项目口径**（2026-11-10 定，2026-12-13 版本快照）：字表 = canonical 正集 42,302 条 / 唯一基本区字 **16,567**；
+> 发布标准 = headword-only（只收字头真迹，缺口不补假覆盖、留给 GAN），现行发布 v2.6.4：17,006 字形、覆盖 10,268（61.98%）、缺口 6,299。
 
 ---
 

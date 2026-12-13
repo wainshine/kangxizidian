@@ -21,7 +21,7 @@
 ┌──────────────────────────────────────────────────────────────────┐
 │ S2 字头 mapping  make_block_mapping.py（+ oneoff 数据修复工具）    │
 │   正典序 → 页/半版 → 2×2 字头格块（box = 2×2 块 ∩ content_quad）  │
-│   产物：work/lead/mapping_block_v271.jsonl（17,005 字，唯一真源）  │
+│   产物：work/lead/mapping_block_v275.jsonl（17,006 字，唯一真源）  │
 └──────────────────────────────────────────────────────────────────┘
         │
         ▼
@@ -160,7 +160,7 @@ docs/
 | 产物 | 路径 | 生产者 | 消费者 | 绑定/版本 |
 |---|---|---|---|---|
 | 页级几何 | `work/lead/page_geometry.jsonl` | `build_page_geometry.py` | mapping / 构建 / 页几何闸 | sha 进 sidecar |
-| mapping | `work/lead/mapping_block_v271.jsonl` | `make_block_mapping.py` + oneoff 修复 | 构建 / provenance 闸 | sha 进 sidecar / build_recipe |
+| mapping | `work/lead/mapping_block_v275.jsonl` | `make_block_mapping.py` + oneoff 修复 | 构建 / provenance 闸 | sha 进 sidecar / build_recipe |
 | 线条带 | `work/lead/page_line_bands.json` | E27 数据（含 oneoff 反算） | 构建 pre-cut / 扫描 | sha 进缓存键 + sidecar |
 | 字体 | `work/font/build/KangXiKai-v<ver>.ttf` | `font_build.py` | 闸 / 打包 | 字体 sha256 |
 | manifest / stats | `work/font/build/manifest_v*.json` / `*.build_stats.json` | `make_manifest_from_stats.py` | 闸 / 打包 / 复核 | 同字体版本 |

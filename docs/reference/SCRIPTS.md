@@ -1,7 +1,7 @@
 # SCRIPTS 清单 · 代码梳理与「旧方法是否更优」评估（v2.5.6 基线，2026-11-12 注记）
 
-> **时效注记（2026-11-14，v2.6.2 正式发布后）**：本文正文 §1–§5 写于 v2.5.6，作为历史梳理保留；
-> 现行数量与分类见下方 **§0.1/§0.2（2026-11-14 实测）**。现行管线为 v2.6.2（`docs/PIPELINE.md`）。
+> **时效注记（2026-11-14，v2.6.2 正式发布后；2026-12-13 review-1213 复核）**：本文正文 §1–§5 写于 v2.5.6，作为历史梳理保留；
+> 现行数量与分类见下方 **§0.1/§0.2（2026-12-13 实测）**。现行管线为 v2.6.4（`docs/PIPELINE.md`）。
 > 范围：`scripts/` 全部 `.py`（含 `scripts/_archive/`）
 > 结论口径：**已解决 / 部分解决 / 未解决 / 待评估**；「更优」必须给出可复现的 A/B 方案与验收线，不靠直觉。
 
@@ -12,7 +12,7 @@
 
 ```
 scripts/
-├── *.py                     # 现行管线（主进程）28 个，见下表
+├── *.py                     # 现行管线（主进程）31 个，见下表
 ├── oneoff/                  # 一次性脚本 26 个 + README（数据真源生成、旧修复链、旧复核、历史配方）
 ├── provenance/              # 数据 provenance 24 个 + README（mapping/字表/部界历史求解链，保留不跑）
 └── _archive/                # 冻结历史 141 个 .py + README（v2.6.2 之前、不再新增）
@@ -25,14 +25,14 @@ scripts/
 4. `_archive/` 冻结：只保留 v2.6.2 之前的历史；不再作为日常归档目录。
 5. 一次性脚本若需 import 管线模块，按 `ROOT=repo根`、`sys.path.insert(0, ROOT/scripts)` 的约定写（`oneoff/` 下脚本已修好）。
 
-### 0.1.1 顶层现行管线（28）
+### 0.1.1 顶层现行管线（31）
 
 | 分组 | 脚本 |
 |---|---|
 | 构建/矢量/归一 | `font_build font_norm build_page_geometry make_block_mapping page_frames detect_blocks precut_masks fidelity_eval reffont make_manifest_from_stats` |
 | 闸 | `font_qa content_loss_gate glyph_frame_gate provenance_gate page_geometry_gate scan_missing_parts scan_frame_escape gate_binding` |
-| 闸编排/发布 | `fast_gate release_gate font_package check_release_docs stamp_version` |
-| 复核/发布材料 | `review_sheet make_round_pack make_release_extras release_metrics make_readme_images` |
+| 闸编排/发布 | `fast_gate release_gate font_package check_release_docs stamp_version release_inventory verify_release` |
+| 复核/发布材料 | `review_sheet make_round_pack make_release_extras release_metrics make_readme_images glyph_diff` |
 
 ### 0.1.2 一次性脚本（`scripts/oneoff/`，26）
 

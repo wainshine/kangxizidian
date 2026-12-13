@@ -1,4 +1,4 @@
-# PIPELINE · 现行管线架构 / 原理 / 流程（v2.6.2 候选，2026-11-13）
+# PIPELINE · 现行管线架构 / 原理 / 流程（v2.6.4，2026-12-13 复核）
 
 > 本文是**唯一现行管线说明**。旧文档状态：`FONT-BUILD.md` 的 §0–§11 是 demo 阶段（已过期），`TAKEOVER.md`/`V3-STATUS.md` 是历史编年。
 > 本文与 `docs/WORKFLOW.md`（流程纪律）、`docs/DECISIONS.md`（口径决策）、`docs/VERSION-HISTORY.md`（逐版变更）配套。
@@ -12,7 +12,7 @@
 > 规则的文字版（原书版式 / 半版 / 版框界行 / 字头 2×2 / pre-cut / 选用规则）见 **`docs/LAYOUT.md`**；
 > 本文是参数、实现与复现命令的唯一权威。
 
-当前基线：**v2.6.2 正式发布候选**（E37 后，sha `a8bb87d9…`），17,005 字形，基本区 10,267 = 48.91%（目标表 61.97%，缺口 6,300）；fast_gate **8/8 PASS**；全闸 **9 PASS / 2 FAIL**（缺件 165、empty_assign 1,173，均为披露已知债）。
+当前基线：**v2.6.4 正式包**（2026-11-15，sha `9740e7aa…`），17,006 字形，基本区 10,268 = 48.91%（目标表 61.98%，缺口 6,299）；fast_gate **8/8 PASS**；finalize **19/19 PASS**（缺件 19 字/20 组件、empty_assign 1,172 按观测值披露）。v2.6.2 的数字只作历史对照。
 
 ---
 
@@ -115,21 +115,21 @@ R 正式包（里程碑）                                               scripts
 8. **轮廓整理**：`orient_contours`（方向/回字规则）、prune 短轮廓；
 9. **cache**：key = `<自动缓存版本>_<page><half>_<char>_<box>`（版本 = 算法脚本 sha8 + geometry sha12 + **page_line_bands sha12**，人工 tag 已废）；未变字直接命中。
 
-构建参数：`FONT_BUILD_WORKERS=10`；17,005 字全量约 **10m30s**（含页级 pre-cut mask；无 mask 记录见 E22）；旧人工 tag 缓存已不参与。
+构建参数：`FONT_BUILD_WORKERS=10`；17,006 字全量约 **10.5 分钟**（含页级 pre-cut mask；以实际输出为准）；缓存命中约 **4 分钟**；旧人工 tag 缓存已不参与。
 
 ### S4 闸（自动验证）
 
 | 闸 | 脚本 | 判据/口径 | 当前基线 |
 |---|---|---|---|
 | 字体 QA | `font_qa.py` | 表/cmap==manifest/空字形/bbox(tiny,超 em)/advance/fontRevision/同框=0；**不数孔洞/连通分量**（D21） | **PASS**（同框 0） |
-| 内容缺失 | `content_loss_gate.py` | 新旧字形 ink_ratio/IoU（vs v2.5.8；跨架构归一化差异见 E31/D23） | **18**（阈值 35；D23 判据待定） |
-| 缺件扫描 | `scan_missing_parts.py` | 源块组件未被字形覆盖；**复刻构建最终墨迹链配准**（E36：build_stats pad / block mask / clean_cluster+clean_ink box 口径 / fin_frac≥0.6；参考字体=霞鹜文楷 OFL；E37 起 pre-cut 与构建同口径 crossing 过滤） | **165**（v2.6.2 已发布披露值；旧 32/827/1,200 不可比。**v2.6.3 T1 复核**：主因=扫描侧 `precut_masks` crossing 过滤 fail-open（E40），已修复；对 v2.6.2 字体重扫 **19 字/20 组件**（error 0）；残余 17 prune_loss + 5 clean_ink_loss（旧集）+ 3 scan 残差） |
+| 内容缺失 | `content_loss_gate.py` | 新旧字形 ink_ratio/IoU（基线=上一正式版；跨架构归一化差异见 E31/D23） | **0**（基线 v2.6.3；累计 vs v2.5.8=17 单列披露；D23 判据待定） |
+| 缺件扫描 | `scan_missing_parts.py` | 源块组件未被字形覆盖；**复刻构建最终墨迹链配准**（E36：build_stats pad / block mask / clean_cluster+clean_ink box 口径 / fin_frac≥0.6；参考字体=霞鹜文楷 OFL；E37 起 pre-cut 与构建同口径 crossing 过滤） | **19 字/20 组件**（v2.6.4 披露阈值=观测值；17 prune 判正确 + 3 scan 残差。165 为 v2.6.2 历史值，不可再当现行口径） |
 | 框线逃逸（源图级） | `scan_frame_escape.py` | 块内贯穿线残留（同 pre-cut 口径 E32/E33；E37 起厚度 ≤3px@300 亚像素线不计） | **0 PASS**（E37 口径；旧 153/158/43/1 均为历史） |
 | 字形级框线闸 | `glyph_frame_gate.py` | 扫 **TTF 输出字形**：细长直线（厚≤3px@256、长≥max(0.5 字宽,128px)）；只用线段几何，不数孔洞（D21） | **0 PASS**（E24/E27/E29/E37） |
-| 无拷贝 provenance 闸 | `provenance_gate.py` | manifest/mapping/stats 三者自洽；`label_source=="mapping"`；无 `__overlay__`/`repair_overlay`/`contours_override` 标记 | v2.6.1 PASS（同框 2 对为 warning） |
-| 页级几何闸 | `page_geometry_gate.py` | 有 quad 覆盖/manifest box 用 `M` 变换进旋转空间/bad box/空指派半版/2×2 块∩quad | bad_boxes **0**（E30）、空指派半版 **1,173**（唯一严格 FAIL；01_0006 L 含「一」） |
-| 快闸 | `fast_gate.py` | QA/版本/字符diff+隔离/内容(binding 复用)/box 均匀/字形框线/provenance/页几何；缺参数即 FAIL | **8/8 PASS**（候选；页几何用已披露阈值） |
-| 全闸（候选基线） | `release_gate.py` | 上述 + 缺件/框线扫描（finalize 强制）+ 三闸严格 0 + **包内 TTF sha == --font** + clean-tree + 输入归因 + SHA + zip；**pre-finalize 失败绝不改包** | **9 PASS / 2 FAIL**：缺件 165、empty_assign 1,173（披露已知债；可通过 `--scan-max-flagged/--page-geometry-max-empty-assign` 显式披露） |
+| 无拷贝 provenance 闸 | `provenance_gate.py` | manifest/mapping/stats 三者自洽；`label_source=="mapping"`；无 `__overlay__`/`repair_overlay`/`contours_override` 标记 | **PASS**（v2.6.4；同框 0） |
+| 页级几何闸 | `page_geometry_gate.py` | 有 quad 覆盖/manifest box 用 `M` 变换进旋转空间/bad box/空指派半版/2×2 块∩quad | bad_boxes **0**（E30）、空指派半版 **1,172**（v2.6.4 披露；01_0006 L 含「一」） |
+| 快闸 | `fast_gate.py` | QA/版本/字符diff+隔离/内容(binding 复用)/box 均匀/字形框线/provenance/页几何；缺参数即 FAIL | **8/8 PASS**（v2.6.4） |
+| 全闸（正式包基线） | `release_gate.py` | 上述 + 缺件/框线扫描（finalize 强制）+ 三闸严格 0 + **包内 TTF sha == --font** + clean-tree + 输入归因 + SHA + zip；**pre-finalize 失败绝不改包** | **finalize 19/19 PASS**（v2.6.4；缺件 19/20、empty_assign 1,172 以观测值为披露阈值） |
 
 - **扫描/闸结果绑定**：输出旁写 `<out>.sha256` sidecar（输入 font/manifest/mapping/geometry/参考字体/脚本 sha + argv + git）；复用前必须校验，输入或脚本变化即 FAIL（BF-12）。内容闸缓存 `work/gates/<font_sha12>/` 同样有 sidecar。
 - `jobrun.sh` 包装后台任务：写 `work/jobs/<name>.status`（START/DONE/KILLED/FAILED + EXIT），pipefail 不再被 `| tail` 掩盖。
@@ -228,22 +228,22 @@ FONT_BUILD_WORKERS=10 .venv/bin/python scripts/font_build.py \
 .venv/bin/python scripts/release_inventory.py   # 更新 release/RELEASE-INVENTORY.tsv + package_summary.json
 
 # 7) 精确 glyf 轮廓 diff（「相对上一版变化字」唯一口径）
-.venv/bin/python scripts/glyph_diff.py --old v2.6.2 --new v2.6.3 \
-  --out work/lead/diff-v262-v263.json --md work/lead/diff-v262-v263.md
+.venv/bin/python scripts/glyph_diff.py --old v2.6.3 --new v2.6.4 \
+  --out work/lead/diff-v263-v264.json --md work/lead/diff-v263-v264.md
 
 ---
 
-## 7. 当前数字（v2.6.1，可复算）
+## 7. 当前数字（v2.6.4，可复算）
 
 | 项 | 值 |
 |---|---|
-| 字形数 | **17,005**（headword-only 真迹；同块冲突剔除 沓/忠，E23） |
-| 基本区覆盖 | 10,267 / 20,992 = **48.91%**；目标字表 10,267 / 16,567 = **61.97%** |
-| 缺口 | **6,300**（其中高频 23 + 忠 待重新定位） |
+| 字形数 | **17,006**（headword-only 真迹；v2.6.3 起含新增 釕） |
+| 基本区覆盖 | 10,268 / 20,992 = **48.91%**；目标字表 10,268 / 16,567 = **61.98%** |
+| 缺口 | **6,299**（含部分常用字；不补假字） |
 | 隔离 | 9（刃/榍/法/紆/総/荹/仟/禦/絞） |
-| 全量构建 | 17,005 字 / **402s**（无页 mask）/ **634s**（含页级 pre-cut mask，最新）；缓存命中 **232s**（10 workers） |
-| 闸（v2.6.2 候选，E37 后） | font_qa **PASS**（同框 0）；字形级框线 **0**；框线逃逸 **0**；内容 **18**（阈值 35）；provenance PASS；页级几何 bad_boxes 0 / empty_assign 1,173；缺件 **165**（v2.6.2 已发布值；v2.6.3 T1 修复扫描 fail-open 后重扫 19/20，见 E40）；fast_gate **8/8** |
-| 已知结构债 | 343 页无 content_quad；缺件扫描邻字隔离待修正；页级几何按页修；09–11/13 卷锚点；100 字签核 |
+| 全量构建 | 约 **10.5 分钟**（10 workers）；缓存命中约 **4 分钟**（以实际输出为准） |
+| 闸（v2.6.4 正式包） | font_qa **PASS**（同框 0）；字形级框线 **0**；框线逃逸 **0**；内容 **0**（基线 v2.6.3；累计 vs v2.5.8=17 单列披露）；provenance PASS；页级几何 bad_boxes 0 / empty_assign **1,172**；缺件 **19 字/20 组件**；fast_gate **8/8 PASS**；finalize **19/19 PASS** |
+| 已知结构债 | empty_assign 1,172（披露）；BF-61 mapping 生成器（1,764 框变化，待 role/D23 后应用）；D23 内容判据待 owner；隔离 9 字 / 100 字签核 / 09–11/13 卷锚点 / DATA 许可细节 |
 
 ---
 

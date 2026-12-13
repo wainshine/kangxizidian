@@ -122,13 +122,25 @@ FONT_BUILD_WORKERS=10 .venv/bin/python scripts/font_build.py \
 
 构建输入（mapping / 页级几何 / 线条带）、缓存版本规则与闸定义见 [docs/PIPELINE.md](docs/PIPELINE.md)。
 
+## 测试与验证
+
+毫秒级冒烟 / 锚点自检（TST-05；只读、零网络、<60 秒）：
+
+```bash
+bash scripts/check.sh
+# 期望：SMOKE PASS，退出 0；失败时打印第一处不一致（版本/A0 入口/HANDOVER 五段/.gitignore/FINALIZE 绑定）
+```
+
+完整验证（本机 `work/` 输入就绪时）：`font_qa` + `fast_gate` 命令见 [HANDOVER.md](HANDOVER.md) §4；
+发布包终验用 `scripts/verify_release.py`（同上）。改动后至少跑冒烟 + 受影响部分，全量闸只在发版前/审计前跑。
+
 ## 项目结构
 
 完整架构、目录职责与「新增文件放哪里」见 **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**；原书版式/切分/选用规则见 [docs/LAYOUT.md](docs/LAYOUT.md)；技术路线见 [docs/METHOD.md](docs/METHOD.md)。
 
 ```text
 kangxizidian/
-├── scripts/            代码：顶层 28 个 = 现行管线；oneoff/ 一次性脚本；provenance/ 数据 provenance；_archive/ 冻结历史
+├── scripts/            代码：顶层 31 个 .py = 现行管线（另有 check.sh 冒烟入口）；oneoff/ 一次性脚本；provenance/ 数据 provenance；_archive/ 冻结历史
 ├── docs/               文档：架构(ARCHITECTURE) / 方法(METHOD) / 管线(PIPELINE) / 决策 / 计划 / 发布记录(releases/)
 ├── work/               工作区（gitignored）：mapping/几何真源、构建产物、闸证据、复核材料（见 docs/reference/WORK-MAP.md）
 ├── release/            正式发布包（gitignored；只放正式包）

@@ -1,4 +1,4 @@
-# PLAN 2.6 补丁线（下一批 v2.6.3 起）
+# PLAN 2.6 补丁线（v2.6.3 起；v2.6.3/v2.6.4 已发布，下一批 v2.6.5）
 
 > 本文件是 **v2.6.x 系列（2.6 补丁线）的滚动计划**，不是「一次做完才发版」的 v2.6.3 里程碑清单。
 > 版本策略（owner 2026-11-14）：**v2.6.x = 2.6 系列补丁线**——修复/口径/材料类改动持续发
@@ -9,6 +9,9 @@
 
 ## 0. 已发布基线
 
+- **v2.6.4 正式包（2026-11-15）**：`release/KangXiKai-v2.6.4/` + `.zip`；font sha256
+  `9740e7aa519873273ccea2d9d021b0a67490cb19f0c9f7195e0ee3c726487214`（17,006 字），
+  zip sha 见 `release/RELEASE-INVENTORY.tsv`；finalize 19/19 PASS；「字」mapping 修正 + 古文异体标签 4 字 + BF-61 代码修复（未应用）。
 - **v2.6.3 正式包（2026-11-14）**：`release/KangXiKai-v2.6.3/` + `.zip`；font sha256
   `6dd473b96e356989959825720354ae8aca6749e6f7e3f7b6aeee1722e959104e`（17,006 字），
   zip sha 见 `release/RELEASE-INVENTORY.tsv`；finalize 以包内 `FINALIZE.json` + 包外 detached 为准。
@@ -17,8 +20,8 @@
 - **v2.6.2 正式包（2026-11-14）**：`release/KangXiKai-v2.6.2/` + `.zip`；
   font sha256 `a8bb87d9c4a623d5fe88ae55c2f710a36827052c7cd3594fe70113f56ca18d5b`，
   zip sha256 见 `release/RELEASE-INVENTORY.tsv`；finalize 17/17 PASS；SHA 覆盖 32 文件（含 `review/`）。
-- 覆盖：基本区 48.91%（10,267/20,992）、目标表 61.97%（10,267/16,567）、缺口 6,300；
-  字形框线 0、框线逃逸 0、内容 18/35、缺件 165、empty_assign 1,173（后两项随包披露）。
+- 覆盖：基本区 48.91%（10,268/20,992）、目标表 61.98%（10,268/16,567）、缺口 6,299；
+  字形框线 0、框线逃逸 0、内容 0（基线 v2.6.3）、缺件 19 字/20 组件、empty_assign 1,172（后两项随包披露）。
 - 历史预览包 `release/_preview/` 保留备查。
 
 ## 1. v2.6.3（已完成，2026-11-14）
@@ -39,7 +42,7 @@ owner 2026-11-14 决定范围：BF-54 只处理 Unicode 基本汉字区，扩展
 ## 2. 后续 patch 候选池（滚动，每个 patch 取已完成的一批）
 
 ### A. 数据/覆盖
-- empty_assign 1,173：669 个 vol 01–12 有 lattice 半版重跑检测/映射（先 01_0006 L「一」）；
+- empty_assign 1,172：668 个 vol 01–12 有 lattice 半版重跑检测/映射（先 01_0006 L「一」）；
   504 个 vol 00/13 口径待 owner；40 个无 lattice 核对；交付 mapping v272+ 与覆盖重算；
 - 高频缺 23（一/王/法…）与 A1 同批重定位；7 个异体口径字给 owner 结论；
 - 缺口 6,300 策略（BF-41）：headword-only 不补 vs D19 重定位，写入 DECISIONS。
