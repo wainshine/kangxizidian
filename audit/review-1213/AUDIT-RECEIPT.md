@@ -2,6 +2,7 @@
 
 > 回执ID：`RCPT-KX-20261213-01`｜对应报告ID：`none`（业务仓自服务自审；本轮无治理仓审计报告，结论为自审，不替代 L2）
 > 审计轮次：`review-1213`｜整改执行：DSH 编码会话（lead；自审/自修/自验）｜回执提交：`2026-12-13`｜复验状态：待复验
+> 二轮复核：`2026-12-14`（未闭环项 + 本仓 Git 规则；依据 D-031/D-032/D-033、GIT-08、05 A4.3/A7.3；只读治理仓，不 push/pull、不动 tag、不改历史）
 > 整改基线：`audit/r01/AUDIT-RECEIPT.md`（上一轮 W1 回执；本轮开工 HEAD `bad12e1`）｜当前 HEAD：本回执所在提交（自指；见 §5.5）
 > 自检：`python3 scripts/project_selfcheck.py --project kangxizidian --json` → `result: PASS`（摘要见 §3/§6）
 > 范围：自服务治理（冒烟入口/现行状态文档/索引/HANDOVER/发布凭证核查）；**不改业务代码、字体、数据、`release/`；不改已发布 tag；治理仓只读**。
@@ -230,12 +231,13 @@
 
 | 问题ID | 状态 | 卡点 | 计划完成 | 申请豁免？ |
 |---|---|---|---|---|
-| SA-01 | 未整改 | 已发布 tag 不可擅自移动/删除（VER-14/GIT-06）；是否回溯重修需业主书面决定 | owner 决策后（下一版发版前必须用 annotated tag） | 否 |
-| SA-05 | 未整改 | 治理仓 `registry/releases.yaml` 只读；需 owner 确认 v2.6.4 签字后由治理侧补登记（REL-01/REL-03） | 下一次治理盘点/发版前 | 否 |
-| SA-06 | 未整改 | `docs/releases/v2.6.4/` 已冻结（发布后只读）；不在本轮补写 | v2.6.5 发版前按 REL-01 三件套；v2.6.4 勘误由 owner 决定 | 否 |
-| SA-08 | 部分完成 | 历史提交身份按 GIT-06 不重写；规则已从本轮起执行 | 后续每笔 Agent 提交 | 否 |
+| SA-01 | 未整改（待业主；二轮复核见 §7.2） | 已发布 tag 不可擅自移动/删除（VER-14/GIT-06）；是否回溯重修需业主书面决定 | owner 决策后（下一版发版前必须用 annotated tag） | 否 |
+| SA-05 | 未整改（治理仓只读；待业主/治理侧；见 §7.2） | 治理仓 `registry/releases.yaml` 只读；需 owner 确认 v2.6.4 签字后由治理侧补登记（REL-01/REL-03） | 下一次治理盘点/发版前 | 否 |
+| SA-06 | 未整改（冻结；待业主；见 §7.2） | `docs/releases/v2.6.4/` 已冻结（发布后只读）；不在本轮补写 | v2.6.5 发版前按 REL-01 三件套；v2.6.4 勘误由 owner 决定 | 否 |
+| SA-08 | 部分完成（历史不重写；见 §7.1） | 历史提交身份按 GIT-06 不重写；规则已从本轮起执行 | 后续每笔 Agent 提交 | 否 |
 
 > 未闭环的 P1（SA-01）已如实披露，不以“下轮再说”结案；L0 问题（凭据/隐私/P0）本轮为 0。
+> `2026-12-14` 二轮复核：SA-01/05/06 仍待业主/治理侧，SA-08 维持部分完成；新增 SA-10（Git 规则文档漂移）与 SA-11（`.gitignore` 配置缺口）已闭环。逐项见 §7。
 
 ## 5. 残留风险与说明
 
@@ -277,7 +279,7 @@ git log -1 --format=%H -- audit/review-1213/AUDIT-RECEIPT.md
 git rev-parse HEAD
 ```
 
-两命令输出的完整哈希必须相同，且 `audit/review-1213/AUDIT-RECEIPT.md` 是最后一笔提交所改文件。本轮整改提交为 `f4ac047`（14 文件）；回执在 `3d7ffdc` 首次提交、`1a73b01` 补断链证据，最终随 HANDOVER 占位符勘误定稿（定稿提交以 `git log -1 --format=%H -- audit/review-1213/AUDIT-RECEIPT.md` 为准）；修订不改变任何问题状态/证据。交付后 `git status --porcelain` 为空。
+两命令输出的完整哈希必须相同，且 `audit/review-1213/AUDIT-RECEIPT.md` 是最后一笔提交所改文件。本轮整改提交为 `f4ac047`（14 文件）；回执在 `3d7ffdc` 首次提交、`1a73b01` 补断链证据、`34eb5ff` 定稿；`2026-12-14` 二轮复核（整改提交 `11a8c4c`）再次更新 §4/§7（定稿提交以 `git log -1 --format=%H -- audit/review-1213/AUDIT-RECEIPT.md` 为准）；修订不改变任何问题状态/证据。交付后 `git status --porcelain` 为空。
 
 ## 6. 验收记录（以 `reports/CURRENT.md` 与审计台账为准；自审不替代 L2）
 
@@ -294,3 +296,117 @@ git rev-parse HEAD
 
 - 复验人：待治理仓审计会话/业主｜复验日期：待定｜结论：**待复验（自审，不替代 L2）**
 - 签字：不需要人工 md 签字；验收结论以 `reports/CURRENT.md` 当前记录与审计台账（`reports/audits/INDEX.md`）为准（AUD-27）；本回执不给自己签字、不代签 L2。
+
+## 7. review-1213 未闭环项二轮复核（2026-12-14）
+
+> 触发：业主 2026-12-14 指令。范围：本仓回执未闭环项 + 本仓 Git 规则；依据 D-031/D-032/D-033、GIT-08、05 A4.3/A7.3。
+> 边界：不改 `yiAgent/` 与 `registry/`；不 push/pull；不移动/删除/重建 tag；不重写历史；只做本地 add/commit。
+
+### 7.1 分类与逐项状态
+
+| 问题ID | 原等级 | 分类 | 二轮处置 | 状态 | commit/证据 |
+|---|---|---|---|---|---|
+| SA-01 | P1 | 历史 tag（lightweight） | 不移动/不删除；按 §7.2 列业主决策请求；复跑 tag 类型与 `check_release` | 未整改（待业主） | 未提交（不改 tag）；§7.3-1 |
+| SA-05 | P2 | 发布台账（治理仓） | 只读复核 `registry/releases.yaml`，仍无条目；按 §7.2 交业主/治理侧 | 未整改（待业主/治理侧） | 未提交（治理仓只读）；§7.3-2 |
+| SA-06 | P2 | 已冻结发布记录 | 不补写（发布后只读）；按 §7.2 交业主；v2.6.5 模板修正 | 未整改（待业主） | 未提交（冻结）；§7.3-3 |
+| SA-08 | P3 | 历史提交身份 | 历史不重写（GIT-06）；后续提交继续 `yiAgent` + trailers；历史计数如实保留 | 部分完成 | 历史不可改；本轮提交 `11a8c4c` 合规 |
+| SA-10 | P2 | Git 规则文档漂移 | AGENTS §1/§7 按 D-032/D-033 改写：只禁 `pull`/`push`/`reset`/`checkout`/改历史；本地 `add`/`commit` 允许；不要求 pull/GitHub CLI | 已闭环 | `11a8c4c` |
+| SA-11 | P3 | `.gitignore` 配置缺口 | 补 `models/`/`weights/`/字体/检查点模式（GIT-01 模板兜底）；项目产物仍在 `work/`、`release/` 忽略 | 已闭环 | `11a8c4c` |
+
+### 7.2 需业主书面决策（不自行执行）
+
+| 决策项 | 现状/影响面 | 选项 | 建议 |
+|---|---|---|---|
+| 历史 tag v2.6.2/3/4 为 lightweight（VER-12） | `check_release` 阻断；仅发布可追溯性，无功能影响；远端 tag 状态本轮未做网络核查 | A 保持不动、下一版用 annotated；B 业主批准回溯重修（GIT-06 备份/影响面/回滚）；C 书面例外 | A（不动历史，下一版 `git tag -a`） |
+| v2.6.4 发布台账/签字记录 | `registry/releases.yaml` 无本仓条目；`docs/releases/v2.6.4/` 无 SHA256SUMS/回滚/校验段 | A owner 确认签字后由治理侧补登记；B 声明未登记/不补 | A；下一版按 REL-01 三件套 + 24h 登记 |
+| v2.6.4 冻结发布记录是否勘误 | 目录按“发布后只读”冻结；补写会改变已发布记录 | A 保持冻结、只留 v2.6.5 修正；B owner 批准在 ERRATA/ANNEX 补勘误指针 | A（不改冻结目录） |
+| 历史 evidence 目录是否合并/删除 | `audit/_history/` 51 文件、`audit/release-evidence/` 10 文件；均非 `evidence/` | A 按 D-031 保留不删、不新增；B owner 批准合并/删除 | A（D-031 已明确保留） |
+
+### 7.3 复跑证据
+
+1. **tag 类型与发布就绪**（只读）：
+
+```text
+命令：git for-each-ref refs/tags --format='%(refname:short) %(objecttype) %(objectname:short)'
+输出：v2.6.2 commit 8622ba8
+      v2.6.3 commit 764564d
+      v2.6.4 commit 49fee8c
+时间：2026-12-14 03:17
+```
+
+```text
+命令：python3 scripts/check_release.py --repo /Users/wainshine/newAI/kangxizidian
+输出：check_release 4.0.0｜检查 1 个仓库｜阻断 1｜警告 1
+      ❌ kangxizidian（版本 2.6.4 源 VERSION）
+         阻断：tag v2.6.4 不是 annotated tag（VER-12）
+         警告：tag v2.6.4 不在 HEAD：确认发版提交后再 announce（REL-01）
+         警告：发布说明未见“回滚”相关段落（建议补：变更摘要/回滚方案/校验和）
+         警告：发布说明未见“校验”相关段落（建议补：变更摘要/回滚方案/校验和）
+         警告：docs/releases/v2.6.4/ 无 SHA256SUMS（有二进制/数据产物时应提供）
+      退出码 1
+时间：2026-12-14 03:17
+```
+
+2. **发布台账与冻结记录**（只读）：
+
+```text
+命令：grep -n "kangxizidian" /Users/wainshine/newAI/yiAgent/registry/releases.yaml
+输出：（无输出；退出 1）
+命令：ls -1 docs/releases/v2.6.4/
+输出：KNOWN-DEBTS.md  RELEASE.md  SELF-AUDIT.md
+时间：2026-12-14 03:17
+```
+
+3. **历史凭据/隐私扫描**（只读；未使用 `--exclude`）：
+
+```text
+命令：python3 scripts/check_secrets.py --path /Users/wainshine/newAI/kangxizidian --history --fail-on high
+输出：[history] 扫描 /Users/wainshine/newAI/kangxizidian 最近 200 个提交（scope=.）
+      check_secrets 1.0.0｜路径: /Users/wainshine/newAI/kangxizidian｜历史扫描: 是
+      扫描 522 个文本文件（跳过 77 个二进制/超大/非文本）
+        ⚠️ 其中 18 个文本文件超过单文件上限 1024KB 未扫描（大文件盲区，已在 security 复盘登记）
+      ✅ 未发现未处置的凭据/密钥/隐私风险
+      退出 0
+时间：2026-12-14 03:17
+```
+
+4. **治理门禁与证据目录**（只读）：
+
+```text
+命令：python3 scripts/project_selfcheck.py --project kangxizidian --history --json
+输出：RESULT PASS；HEAD 11a8c4c；dirty false
+      audit_projects exit=0 issues=0 P0=0 P1=0 P2=0
+      audit_evidence_dir exit=0 无 evidence/ 目录
+      check_handover exit=0 ✅ kangxizidian
+      check_drift exit=0 ✅ 未发现文档漂移
+      check_secrets exit=0 check_secrets: 0 项风险
+      check_test_gate exit=0 ✅ kangxizidian: bash scripts/check.sh
+时间：2026-12-14 03:17
+```
+
+```text
+命令：find audit -type d -name evidence
+输出：（无输出；无 evidence/ 目录）
+命令：find audit/_history -type f | wc -l；find audit/release-evidence -type f | wc -l
+输出：51；10（历史目录，按 D-031 保留不删、不新增）
+时间：2026-12-14 03:17
+```
+
+5. **冒烟与工作区**：
+
+```text
+命令：bash scripts/check.sh
+输出：SMOKE PASS: version=2.6.4；A0 入口齐；HANDOVER 五段；.gitignore 关键层；FINALIZE 绑定（如有）
+      real 0m0.049s（退出 0）
+命令：git status --porcelain
+输出：（无输出；工作区 clean）
+时间：2026-12-14 03:17
+```
+
+### 7.4 残留与结论
+
+- P0=0；P1=1（SA-01，待业主）；P2 未闭环 2 项（SA-05/06，待业主/治理侧）、已闭环 1 项（SA-10）；P3 部分完成 1 项（SA-08，历史不重写）、已闭环 1 项（SA-11）。
+- 真实凭据/隐私/历史 PII：**未发现**（`check_secrets --history` 0 未处置风险）；18 个 >1024KB 文本文件为脚本盲区，不写成“全量已清”，未用 `--exclude` 掩盖。
+- 历史 tag 未移动/删除；`registry/` 未改；未 push/pull；未改 `release/KangXiKai-v2.6.4/`。
+- 本回执提交即二轮交付 HEAD；提交后 `git status --porcelain` 为空（`11a8c4c` 之后仅本回执/HANDOVER 文档提交）。
+- 本回执结论仍为**自审，不替代 L2**；需业主事项见 §7.2，未批准前保持未闭环。
