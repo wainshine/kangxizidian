@@ -213,6 +213,17 @@
 ```
 
 - **回归测试**：`audit/README.md` 流程约定 1 已允许 `audit/<轮次>/AUDIT-RECEIPT.md`；历史 `audit/r01/` 保留未覆盖。
+- **断链复核**：
+
+```text
+命令：python3 /Users/wainshine/newAI/yiAgent/scripts/check_links.py --root /Users/wainshine/newAI/kangxizidian
+输出：check_links 1.0.0｜根目录: /Users/wainshine/newAI/kangxizidian
+      扫描 221 个 Markdown 文件，检查 99 条相对链接/锚点（模板未纳入）
+      ✅ 未发现断链
+      退出 0
+时间：2026-12-13 21:42
+```
+
 - **关联变更**：本回执落盘后链接有效；`docs/README.md` 地图仍为 docs/ 唯一索引。
 
 ## 4. 未闭环与豁免
@@ -278,6 +289,7 @@ git rev-parse HEAD
 | 抽查发布包 | `verify_release.py --dir release/KangXiKai-v2.6.4 --zip release/KangXiKai-v2.6.4.zip --finalize-json release/KangXiKai-v2.6.4.FINALIZE.json` | 通过（`VERIFY PASS`，38 files，zip sha `82dc5b…`） |
 | 治理门禁复跑 | `project_selfcheck.py --project kangxizidian --json` | `result: PASS`（audit/handover/drift/secrets/test-gate 全 0；HEAD `f4ac047`，dirty false） |
 | 是否引入新问题 | `audit_projects.py --projects kangxizidian --no-write --skip-size` | `issues=0 P0=0 P1=0 P2=0`；`check_drift` 0 漂移 |
+| 断链检查 | `check_links.py --root /Users/wainshine/newAI/kangxizidian` | 通过（221 个 Markdown / 99 条相对链接，0 断链） |
 | 未闭环项 | SA-01/05/06/08 见 §4 | 如实披露，无豁免 |
 
 - 复验人：待治理仓审计会话/业主｜复验日期：待定｜结论：**待复验（自审，不替代 L2）**

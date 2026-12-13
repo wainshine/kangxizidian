@@ -1,7 +1,7 @@
 # 康熙楷 KangXi Kai 交接文档（HANDOVER）
 
 > 文档ID：`KX-HO-001`｜状态：生效｜归属：主会话｜生效：`2026-12-13`
-> 更新：`2026-12-13 21:40`｜更新者：DSH 编码会话（review-1213 自审）｜session_type：编码/自审
+> 更新：`2026-12-13 21:42`｜更新者：DSH 编码会话（review-1213 自审）｜session_type：编码/自审
 > session-id：`dsh-review-1213-kangxizidian-20261213`｜goal：review-1213 存量项目自服务治理（自审/自修/自验）
 > audit-round：`review-1213`｜audit-baseline：`audit/r01/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `bad12e1`）
 > known_gaps：D23 内容判据待 owner；empty_assign 1,172；缺件 19 字/20 组件；隔离 9 字；100 字签核；09–11/13 卷锚点；DATA 许可细节；tag v2.6.4 非 annotated（待业主）；`registry/releases.yaml` 未登记 v2.6.4（治理侧只读）
@@ -95,6 +95,9 @@ cd /Users/wainshine/newAI/kangxizidian
 .venv/bin/python scripts/verify_release.py \
   --dir release/KangXiKai-v2.6.4 --zip release/KangXiKai-v2.6.4.zip \
   --finalize-json release/KangXiKai-v2.6.4.FINALIZE.json
+
+# 6) 文档断链（docs/ 有改动时；只读）
+python3 /Users/wainshine/newAI/yiAgent/scripts/check_links.py --root /Users/wainshine/newAI/kangxizidian
 ```
 
 | 验证项 | 命令 | 期望结果 | 上次结果 |
@@ -103,6 +106,7 @@ cd /Users/wainshine/newAI/kangxizidian
 | 项目自检 | `project_selfcheck.py --project kangxizidian --json` | `result: PASS`（5 门禁） | `2026-12-13` 通过 |
 | 发版就绪 | `check_release.py --repo /Users/wainshine/newAI/kangxizidian` | 已知项：1 阻断（tag 类型）+ 4 条警告（tag 不在 HEAD 属正常 + 3 项冻结记录）；其余 0 | `2026-12-13` 如实记录（未闭环见 §2） |
 | 发布包终验 | `verify_release.py --dir ... --zip ...` | 退出 0，SHA/zip/FINALIZE 一致 | `2026-12-13` 通过（`VERIFY PASS`，38 files，zip sha `82dc5b…`） |
+| 文档断链 | `check_links.py --root <repo>` | 0 断链 | `2026-12-13` 通过（221 个 Markdown / 99 条链接） |
 
 > 本会话未重跑 `font_build`/`fast_gate`/`release_gate`（自审不改业务代码/数据）；发布包仍为 2026-11-15 finalize 的 v2.6.4。
 > 若要复核字形数字，按 `docs/PROJECT-STATE.md` §5 跑 `font_qa`/`fast_gate`，不要复用旧扫描（sidecar 会 fail-closed）。
