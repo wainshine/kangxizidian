@@ -277,7 +277,7 @@ git log -1 --format=%H -- audit/review-1213/AUDIT-RECEIPT.md
 git rev-parse HEAD
 ```
 
-两命令输出的完整哈希必须相同，且 `audit/review-1213/AUDIT-RECEIPT.md` 是最后一笔提交所改文件。本轮整改提交为 `f4ac047`（14 文件）；本回执提交同批刷新 HANDOVER，交付后 `git status --porcelain` 为空。
+两命令输出的完整哈希必须相同，且 `audit/review-1213/AUDIT-RECEIPT.md` 是最后一笔提交所改文件。本轮整改提交为 `f4ac047`（14 文件）；回执在 `3d7ffdc` 首次提交、`1a73b01` 补断链证据，最终随 HANDOVER 占位符勘误定稿（定稿提交以 `git log -1 --format=%H -- audit/review-1213/AUDIT-RECEIPT.md` 为准）；修订不改变任何问题状态/证据。交付后 `git status --porcelain` 为空。
 
 ## 6. 验收记录（以 `reports/CURRENT.md` 与审计台账为准；自审不替代 L2）
 
