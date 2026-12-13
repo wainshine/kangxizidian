@@ -1,7 +1,7 @@
 # 康熙楷 KangXi Kai 交接文档（HANDOVER）
 
 > 文档ID：`KX-HO-001`｜状态：生效｜归属：主会话｜生效：`2026-12-13`
-> 更新：`2026-12-13 21:30`｜更新者：DSH 编码会话（review-1213 自审）｜session_type：编码/自审
+> 更新：`2026-12-13 21:40`｜更新者：DSH 编码会话（review-1213 自审）｜session_type：编码/自审
 > session-id：`dsh-review-1213-kangxizidian-20261213`｜goal：review-1213 存量项目自服务治理（自审/自修/自验）
 > audit-round：`review-1213`｜audit-baseline：`audit/r01/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `bad12e1`）
 > known_gaps：D23 内容判据待 owner；empty_assign 1,172；缺件 19 字/20 组件；隔离 9 字；100 字签核；09–11/13 卷锚点；DATA 许可细节；tag v2.6.4 非 annotated（待业主）；`registry/releases.yaml` 未登记 v2.6.4（治理侧只读）
@@ -24,7 +24,7 @@
 
 **最近完成的事**（最多 5 条，按时间倒序）：
 
-1. review-1213 自审闭环：五门禁 PASS；`check_release` 的 1 阻断 + 4 条警告逐条分类，可修项已修、需业主/治理侧的已登记（见 §2 与回执 §4）。
+1. review-1213 自审闭环并交付回执 [`audit/review-1213/AUDIT-RECEIPT.md`](./audit/review-1213/AUDIT-RECEIPT.md)：五门禁 PASS；`check_release` 的 1 阻断 + 4 条警告逐条分类，可修项已修、需业主/治理侧的已登记（见 §2 与回执 §4）。
 2. 补 TST-05 冒烟/锚点入口 [`scripts/check.sh`](./scripts/check.sh)：只读、零网络、实测 <0.1s，检查版本唯一源/A0 入口/HANDOVER 五段/`.gitignore` 关键层/FINALIZE 绑定；已写进 README「测试与验证」。
 3. 刷新现行状态文档：`PIPELINE`/`DATA`/`PROJECT-STATE`/`ARCHITECTURE`/`METHOD`/`LAYOUT`/`PLAN-v2.6.3` 统一到 v2.6.4 口径；`scripts/` 顶层清单 28→31（补 `glyph_diff`/`release_inventory`/`verify_release`），同步 `AGENTS.md`/`README.md`/`SCRIPTS.md`。
 4. 文档索引补齐：`docs/README.md` 与 `audit/README.md` 登记 `audit/review-1213/`；旧 `audit/r01/` 保留不覆盖。

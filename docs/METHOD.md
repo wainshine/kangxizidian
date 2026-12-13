@@ -10,7 +10,7 @@
   （`content_quad`，含页面微旋转矩阵）；产物 `work/lead/page_geometry.jsonl`；
 - **字头定位（S2）**：按正典序（canonical 42,302 条 → 唯一基本区 16,567 字）把每个字对应到
   「页 / 半版 / 2×2 小字格块」；字头 = 2×2 格块，框 = 块 ∩ 正文区；产物
-  `work/lead/mapping_block_v271.jsonl`（17,005 字，headword-only 真迹）。
+  `work/lead/mapping_block_v275.jsonl`（17,006 字，headword-only 真迹）。
 
 ## 2. 裁切（pre-cut）
 

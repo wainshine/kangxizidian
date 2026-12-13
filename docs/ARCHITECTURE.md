@@ -126,7 +126,7 @@ docs/
 ├── WORK-MAP.md / WORK-CLEANUP*.md
 ├── releases/                 # 正式版发布记录（每版一个子目录）
 │   ├── README.md
-│   └── v2.6.2/{RELEASE.md, KNOWN-DEBTS.md, SELF-AUDIT.md}
+│   └── v2.6.2/ … v2.6.4/{RELEASE.md, KNOWN-DEBTS.md, SELF-AUDIT.md}
 ├── plans/                    # 滚动计划：2.6 补丁线（PLAN-v2.6.3）/ v2.7.0
 ├── reference/                # 查阅型：SCRIPTS / WORK-MAP / WORK-CLEANUP / RELEASE-METRICS /
 │   │                          EXPERIMENTS / CANONICAL-ORDER / STRUCTURE / HEADERS

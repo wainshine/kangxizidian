@@ -54,7 +54,7 @@ S1 页级几何 G（每页一次，缓存）                                  sc
    text_bbox / content_quad(版框正文区, 含旋转 M/Minv)             3,869 行；3,526 页有 quad
    ▼
 S2 字头 mapping M（单一真源）                                   work/lead/mapping_verified_all33.jsonl
-   正典序 → 页面半版 → box；修复（扩框/重定位）回写 mapping      → mapping_block_v270.jsonl（box=2×2 块∩正文区）
+   正典序 → 页面半版 → box；修复（扩框/重定位）回写 mapping      → mapping_block_v275.jsonl（17,006 字；box=2×2 块∩正文区）
    ▼
 S3 字形构建 F（脏集增量；cache key = geometry×box×算法 tag）    scripts/font_build.py + scripts/font_norm.py
    每字：300dpi 渲染 → 二值化 → content clip → 裁片框线排除
@@ -85,9 +85,9 @@ R 正式包（里程碑）                                               scripts
   5) 保留旋转矩阵 `M/Minv`，供裁切时把 150dpi 点映射到旋转空间；
 - 产物：`work/lead/page_geometry.jsonl`（3,869 行；3,526 页有 content_quad；343 页无 quad → 走兜底/裁片外带规则）。
 
-### S2 字头 mapping（`work/lead/mapping_block_v270.jsonl`）
+### S2 字头 mapping（`work/lead/mapping_block_v275.jsonl`）
 
-- 正典序 `work/seq/canonical.jsonl` → 42,302 条 → 3,266 body 页定位 → `mapping_verified_all33.jsonl`（5,695 页半版、17,007 字）→ block mapping v271（17,005 字，同块 2 对已清 E23）；
+- 正典序 `work/seq/canonical.jsonl` → 42,302 条 → 3,266 body 页定位 → `mapping_verified_all33.jsonl`（5,695 页半版、17,007 字）→ block mapping v275（17,006 字；v271 的 17,005 为历史，E23 清同块 2 对）；
 - **box = 2×2 格块 ∩ content_quad**（`scripts/make_block_mapping.py`；v271 起 mapping 带 verified_box 字段，仅实验通道用）：
   `block_for_box(lat, box)` 由字框中心取 2×2 格（半格偏移 + 3px 余量），再与 content_quad 求交；
 - 结果：框宽 p5/p50/p95 = 99/102/103，框高 95/98/100（同页 σ≈0.4px）——面积口径与排版一致；
@@ -169,6 +169,10 @@ R 正式包（里程碑）                                               scripts
 ---
 
 ## 6. 复现命令
+
+> 下列命令块是 v2.6.1 时期的构建配方存档（路径含 v270/v261），仅用于理解参数与顺序；
+> **现行命令以 HANDOVER §4 与 README「构建与复现」为准**；当前 mapping 为 `mapping_block_v275.jsonl` 且已冻结，
+> 在 BF-61 应用前**禁止全量重生成 mapping**（见 CONTRACTS §1）。
 
 ```bash
 # 0) 一次性：页级几何（10 workers）
