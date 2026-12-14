@@ -1,7 +1,7 @@
 # 康熙楷 KangXi Kai 交接文档（HANDOVER）
 
 > 文档ID：`KX-HO-001`｜状态：生效｜归属：主会话｜生效：`2026-12-14`
-> 更新：`2026-12-14 20:53`｜更新者：DSH 编码会话（lead；review-1214 自审/自修/自验）｜session_type：自审
+> 更新：`2026-12-14 21:08`｜更新者：DSH 编码会话（lead；review-1214 自审/自修/自验 + 差异核对）｜session_type：自审
 > session-id：`dsh-review-1214-20261214`｜goal：review-1214 自审 → 自修 → 自验（yiAgent 规范带入；轮次/索引/现行数字对齐）
 > audit-round：`review-1214`｜audit-baseline：`audit/review-1213/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `3ee794d`）
 > known_gaps：D23 内容判据待 owner；empty_assign 1,172；缺件 19 字/20 组件；隔离 9 字；100 字签核；09–11/13 卷锚点；DATA 许可细节；tag v2.6.2/3/4 非 annotated（待业主）；`registry/releases.yaml` 未登记 v2.6.4（治理侧只读）；v2.6.4 发布记录冻结缺三件套（待业主）
@@ -15,7 +15,7 @@
 | Git 分支 / HEAD | `main` / 本文件所在提交（review-1214 自审整改提交；以 `git log -1` 为准） |
 | 未提交改动 | 无（交付回执时 `git status --porcelain` 为空） |
 | 版本域 | 产品版本（字体发布） |
-| 最近一次验证 | review-1214 自审（`2026-12-14`）：`project_selfcheck --project kangxizidian --history --run-tests` **PASS**（audit/handover/drift/secrets/test-gate/evidence-dir 全 0）；`check_links` **0 断链**；`check_secrets --history` **0 未处置风险**（18 个 >1MB 文本盲区如实登记）；`check_boundary --all` **新增 0**（基线 70，含本仓 2 条历史 COD-11）；冒烟 `bash scripts/check.sh` **SMOKE PASS**；`verify_release` **PASS**（38 files，zip sha `82dc5b…`）；`check_release` **1 阻断 + 4 条警告**（tag 类型/发布记录，待业主，未掩盖）；交付收口提交（含本回执与 HANDOVER）复跑 `project_selfcheck --history --run-tests` **PASS**（dirty=false、audit_projects issues=0） |
+| 最近一次验证 | review-1214 自审（`2026-12-14`）：`project_selfcheck --project kangxizidian --history --run-tests` **PASS**（audit/handover/drift/secrets/test-gate/evidence-dir 全 0）；`check_links` **0 断链**；`check_secrets --history` **0 未处置风险**（18 个 >1MB 文本盲区如实登记）；`check_boundary --all` **新增 0**（基线 70，含本仓 2 条历史 COD-11）；冒烟 `bash scripts/check.sh` **SMOKE PASS**；`verify_release` **PASS**（38 files，zip sha `82dc5b…`）；`check_release` **1 阻断 + 4 条警告**（tag 类型/发布记录，待业主，未掩盖）；交付收口与差异核对提交（含本回执与 HANDOVER）复跑 `project_selfcheck --history --run-tests` **PASS**（dirty=false、audit_projects issues=0）；`check_links` **222 Markdown / 103 链接 0 断链** |
 | 已知失败/报错 | 无运行失败；未闭环项：tag v2.6.2/3/4 为 lightweight（VER-12，待业主）、`registry/releases.yaml` 无本仓条目（治理侧只读）、v2.6.4 发布记录缺 SHA256SUMS/回滚/校验段（已冻结，待业主） |
 | 后台任务 | 无 |
 | 环境状态 | `.venv` 就绪；`work/` 输入约 41 GB 在本机；`康熙字典/` PDF 约 12 GB 不入库；`.git` 约 2.6 MB |
@@ -24,7 +24,7 @@
 
 **最近完成的事**（最多 5 条，按时间倒序）：
 
-1. review-1214 自审整改：AGENTS Git 授权口径与状态、HANDOVER 五段、`audit/README` 与 `docs/README` 索引、CHANGELOG 留痕；`audit/README` 的 `_history/` 文件数按实测由 50 修正为 51。
+1. review-1214 自审整改：AGENTS Git 授权口径与状态、HANDOVER 五段、`audit/README` 与 `docs/README` 索引、CHANGELOG 留痕；`audit/README` 的 `_history/` 文件数按实测由 50 修正为 51；2026-12-14 差异核对（docs/14 §14.3.1 步骤 6）补 README「测试与验证」本轮声明与 docs/README 本轮标注（`dfa36dc`）。
 2. 现行文档 v2.6.4 数字/指针漂移类级修正：DATA（当前发布 v2.4.5/17,121/6,219 → v2.6.4/17,006/6,299）、LAYOUT（当前基线/覆盖/缺口/空指派）、DECISIONS D23 更正注记、BACKLOG（BF-11/BF-05/BF-34/BF-41 与文首当前口径）、SCRIPTS（6,298→6,299）、EXPERIMENTS（当前数字入口 → v2.6.4 包）。
 3. 自检与回归：`project_selfcheck --history --run-tests` PASS；`check.sh` SMOKE PASS；`check_links` 0 断链；`verify_release` PASS（38 files，zip sha `82dc5b…`）；31 个顶层脚本编译 0 错；交付收口提交复跑 clean（dirty=false）。
 4. 复核未闭环项保持未动：tag v2.6.2/3/4 为 lightweight（VER-12）、`registry/releases.yaml` 无本仓条目、v2.6.4 发布记录冻结缺三件套（待业主/治理侧）；不移动/删除 tag、不改冻结目录。

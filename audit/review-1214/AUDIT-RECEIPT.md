@@ -315,3 +315,11 @@
 - 复验人：待治理侧/业主只读抽检（L2 另开；自审不替代 L2）｜复验日期：待定｜结论：待复验。
 - 签字：不需要人工 md 签字；验收结论以 `reports/CURRENT.md` 当前记录与审计台账（`reports/audits/INDEX.md`）为准（AUD-27）；治理仓 ACCEPTANCE 台账仅历史，不再作为现行依据。
 - 交付状态：整改提交 `383007d`；回执初提 `14b234e`；交付收口提交包含本回执与 HANDOVER 刷新（自指，以 `git log -1` 为准）；交付后 `git status --porcelain` 为空。
+
+## 7. 收口附记（2026-12-14，差异核对）
+
+- **触发**：业主 2026-12-14 21:07 指令——review-1214 已基本跑完，只做差异核对：回执/本轮文档是否 review-1214；如把 review-1213 当本轮，按 yiAgent `docs/14-项目注册与接入.md` §14.3.1 步骤 6 改。不重审、不 push/pull、不改治理仓。
+- **核对结果**：本回执、`HANDOVER`（audit-round/audit-baseline）、`AGENTS`、`audit/README` 与 `docs/README` 均已指向 `review-1214`，未发现把 review-1213 当本轮；上一轮 `audit/review-1213/` 与 `audit/r01/` 保留不改写。按治理仓新增的 §14.3.1 步骤 6 复查，本仓 `README.md`「测试与验证」未写当前轮次 → 仅补本轮文档同步，不重审、不改既有结论。
+- **补正**：`README.md`「测试与验证」新增「当前轮次（review-1214，2026-12-14）」声明、实测门禁/自检命令与回执入口；`docs/README.md` 审计行标注 review-1214（本轮）/ review-1213（上一轮）。
+- **commit**：`dfa36dc`（`docs(review-1214): 补 README 本轮门禁声明`）；本附记与 HANDOVER 随收口提交刷新（自指，以 `git log -1` 为准）。
+- **验证（整改提交 dfa36dc）**：`bash scripts/check.sh` → `SMOKE PASS`（退出 0）；`project_selfcheck --project kangxizidian --run-tests --history --json` → `result: PASS`（`head dfa36dc`、`dirty false`、`audit_projects` issues=0 P0=0 P1=0 P2=0）；`check_links` → 222 个 Markdown / 103 条相对链接 0 断链；`check_handover` 不合格 0（收口提交刷新 HANDOVER 后复跑）；交付后 `git status --porcelain` 为空。
