@@ -1,7 +1,7 @@
 # 康熙楷 KangXi Kai 交接文档（HANDOVER）
 
 > 文档ID：`KX-HO-001`｜状态：生效｜归属：主会话｜生效：`2026-12-14`
-> 更新：`2026-12-14 20:54`｜更新者：DSH 编码会话（lead；review-1214 自审/自修/自验）｜session_type：自审
+> 更新：`2026-12-14 20:53`｜更新者：DSH 编码会话（lead；review-1214 自审/自修/自验）｜session_type：自审
 > session-id：`dsh-review-1214-20261214`｜goal：review-1214 自审 → 自修 → 自验（yiAgent 规范带入；轮次/索引/现行数字对齐）
 > audit-round：`review-1214`｜audit-baseline：`audit/review-1213/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `3ee794d`）
 > known_gaps：D23 内容判据待 owner；empty_assign 1,172；缺件 19 字/20 组件；隔离 9 字；100 字签核；09–11/13 卷锚点；DATA 许可细节；tag v2.6.2/3/4 非 annotated（待业主）；`registry/releases.yaml` 未登记 v2.6.4（治理侧只读）；v2.6.4 发布记录冻结缺三件套（待业主）

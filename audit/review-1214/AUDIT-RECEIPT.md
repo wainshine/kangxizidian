@@ -309,7 +309,7 @@
       check_secrets exit=0 check_secrets: 0 项风险（--history）
       check_test_gate exit=0 bash scripts/check.sh → exit 0（SMOKE PASS）
 时间：2026-12-14 20:51
-交付收口（含本回执与 HANDOVER）复跑：result PASS，dirty=false，audit_projects issues=0 P0=0 P1=0 P2=0，audit_evidence_dir 无 evidence/（2026-12-14 20:54）
+交付收口（含本回执与 HANDOVER）复跑：result PASS，dirty=false，audit_projects issues=0 P0=0 P1=0 P2=0，audit_evidence_dir 无 evidence/（2026-12-14 20:53）
 ```
 
 - 复验人：待治理侧/业主只读抽检（L2 另开；自审不替代 L2）｜复验日期：待定｜结论：待复验。
