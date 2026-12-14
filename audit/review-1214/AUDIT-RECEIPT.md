@@ -2,7 +2,7 @@
 
 > 回执ID：`RCPT-KX-20261214-01`｜对应报告ID：`none`（业务仓自服务自审；本轮无治理仓审计报告，结论为自审，不替代 L2）
 > 审计轮次：`review-1214`｜整改执行：DSH 编码会话（lead；自审/自修/自验；未启用子智能体）｜回执提交：`2026-12-14`｜复验状态：待复验
-> 整改基线：`audit/review-1213/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `3ee794d`）｜当前 HEAD：本回执所在提交（自指；以 `git log -1` 为准）｜整改提交：`383007d`
+> 整改基线：`audit/review-1213/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `3ee794d`）｜当前 HEAD：本回执与 HANDOVER 收口所在提交（自指；以 `git log -1` 为准）｜整改提交：`383007d`｜回执初提：`14b234e`
 > 自检：`cd /Users/wainshine/newAI/yiAgent && python3 scripts/project_selfcheck.py --project kangxizidian --run-tests --history --json` → `result: PASS`（摘要见 §6）
 > 范围：yiAgent 规范带入与自服务治理（Git 授权口径、HANDOVER/索引/CHANGELOG、现行文档 v2.6.4 数字与指针）；不改业务代码、字体、数据、`release/`、tag、治理仓。
 
@@ -10,7 +10,7 @@
 
 - **注册/监控**：`registry/projects.yaml` 有 `kangxizidian`（T1、A0、`health: warn`、未设 `monitored: false`），按监控仓用 `project_selfcheck.py`，未用只读脚本冒充；`machine_profile.py` 输出 machine=newAI、root=/Users/wainshine/newAI、repo=/Users/wainshine/newAI/yiAgent；本机无 /Users/wainshine/Workman/yiAgent（未使用其他机器路径）。
 - **必读**：本仓 `AGENTS.md`、`HANDOVER.md`、`project.md`、`CONTRACTS.md`；治理仓 `AGENTS.md`、`docs/QUICKSTART.md`、`docs/14-项目注册与接入.md` §14.3.1/§14.4、`templates/AUDIT-RECEIPT.template.md`；按需查 `docs/04` GIT-08/GIT-14、`docs/05` AUD-12/13、`DECISIONS.md` D-031~D-034。
-- **对象**：开工 HEAD `3ee794d`（clean，dirty=false）；本轮整改提交 `383007d`；回执提交即交付 HEAD。上一轮回执 `audit/review-1213/AUDIT-RECEIPT.md` 与 `audit/r01/AUDIT-RECEIPT.md` 不改写。
+- **对象**：开工 HEAD `3ee794d`（clean，dirty=false）；本轮整改提交 `383007d`；回执初提 `14b234e`，交付收口提交包含本回执与 HANDOVER 刷新（自指）。上一轮回执 `audit/review-1213/AUDIT-RECEIPT.md` 与 `audit/r01/AUDIT-RECEIPT.md` 不改写。
 - **边界**：治理仓只读（未改/未提交/未 push/未 tag/未改 registry）；本仓只本地 `add`/`commit`（作者 `yiAgent` + `AI-Harness`/`AI-Model` trailer），未 `pull`/`push`/`reset`/`checkout`/改历史；未动 tag、`release/`、`work/` 数据、字体、业务代码；按 D-031 证据内嵌本回执，未新建 `evidence/` 目录；未用 `--exclude` 掩盖。
 - **方法**：`project_selfcheck.py --history --run-tests --json` + `audit_projects.py`（自检内含）+ `check_handover`/`check_drift`/`check_secrets`/`check_test_gate`/`check_boundary`/`check_links` + `bash scripts/check.sh` + `verify_release.py` + `check_release.py` + 实测命令与文件对账；只读优先，写盘仅本仓文档与回执。
 - **覆盖维度**：D1 文档/交接（§2 01/02/04）；D2 规格/需求（A0 不强制 requirements；project/CONTRACTS 核查）；D3 代码质量（31 个顶层脚本编译 0 错；未改代码）；D4 测试门禁（`check.sh` + `check_test_gate --run`）；D5 数据/产物（`verify_release`、`FINALIZE`/`gate-report`/`qa-stats`/`coverage-detail` 对账）；D6 契约/跨仓边界（`check_boundary --all` 新增 0）；D7 隐私/安全（`check_secrets --history`、`.gitignore` 凭据层）；D8 版本/变更（`VERSION`/`CHANGELOG`/`VERSION-HISTORY`）；D9 资源/并发（未跑重负载）；D10 可维护性/索引（audit/docs README 与地图）。
@@ -309,8 +309,9 @@
       check_secrets exit=0 check_secrets: 0 项风险（--history）
       check_test_gate exit=0 bash scripts/check.sh → exit 0（SMOKE PASS）
 时间：2026-12-14 20:51
+交付收口（含本回执与 HANDOVER）复跑：result PASS，dirty=false，audit_projects issues=0 P0=0 P1=0 P2=0，audit_evidence_dir 无 evidence/（2026-12-14 20:54）
 ```
 
 - 复验人：待治理侧/业主只读抽检（L2 另开；自审不替代 L2）｜复验日期：待定｜结论：待复验。
 - 签字：不需要人工 md 签字；验收结论以 `reports/CURRENT.md` 当前记录与审计台账（`reports/audits/INDEX.md`）为准（AUD-27）；治理仓 ACCEPTANCE 台账仅历史，不再作为现行依据。
-- 交付状态：整改提交 `383007d`；本回执所在提交为交付 HEAD（自指，以 `git log -1` 为准）；交付提交后 `git status --porcelain` 为空。
+- 交付状态：整改提交 `383007d`；回执初提 `14b234e`；交付收口提交包含本回执与 HANDOVER 刷新（自指，以 `git log -1` 为准）；交付后 `git status --porcelain` 为空。
