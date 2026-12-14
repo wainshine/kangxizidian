@@ -46,7 +46,7 @@
 
 ## 3. 看数字的正确入口
 
-- 当前候选/正式包：`work/lead/gate-report-v262.json`、`fast-gate-v262.json`；
-- 缺件/框线/内容：`work/lead/missing_scan_v262.jsonl` / `frame_scan_v262.jsonl` / `content-loss-v258-v262.json`；
+- 当前正式包（v2.6.4）：`release/KangXiKai-v2.6.4/gate-report-v264.json`、`work/lead/fast-gate-v264.json`；
+- 缺件/框线/内容：`release/KangXiKai-v2.6.4/missing_scan_v264.jsonl` / `frame_scan_v264.jsonl` / `content-loss-v263-v264.json`；
 - 版本对比：`docs/reference/RELEASE-METRICS.md` + `work/lead/release-metrics.json`；
 - 每个数字的可复算命令：`docs/PROJECT-STATE.md` §5。

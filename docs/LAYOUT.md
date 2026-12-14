@@ -92,10 +92,10 @@
 ### 2.3 S2：字头 mapping（把正典序落到「哪个框」）
 
 1. **正典序**：`work/seq/canonical.jsonl` 正集 **42,302 条** → 唯一基本区 **16,567 字**；PDF13 補遺/備考不参与；
-2. **页定位**：正集 → **3,266 body 页** → 半版 → `mapping_verified_all33.jsonl`（5,695 页半版、17,007 字；E23 同块冲突剔除 沓/忠 后 **17,005**）；
+2. **页定位**：正集 → **3,266 body 页** → 半版 → `mapping_verified_all33.jsonl`（5,695 页半版、17,007 字）→ `mapping_block_v275.jsonl`（现行 **17,006** 字；v271 的 17,005 为历史，E23 清同块 2 对）；
 3. **成框**：`box = 2×2 格块 ∩ content_quad`（`make_block_mapping.py`）；`block_for_box(lat, box)` 取中心所在 2×2 格（半格偏移 + 3px 余量）再与 quad 求交；
 4. **单一真源**：修复（扩框/重定位/同块冲突）必须**回写 mapping**；禁止 overlay/restore 把旧字形拷回（会带回旧框线）；
-5. **空指派**：有 quad 但 mapping 无行的半版 → `empty_assign`（v2.6.2 为 **1,173**：vol01–12 **669** + vol00/13 **504** + 无 lattice **40**）；这些半版**不产生字形**；
+5. **空指派**：有 quad 但 mapping 无行的半版 → `empty_assign`（v2.6.4 为 **1,172**：vol01–12 **668**（651 有 lattice）+ vol00/13 **504**；含无 lattice **40**）；这些半版**不产生字形**；
 6. **隔离**：9 字（刃/榍/法/紆/総/荹/仟/禦/絞）不进入发布字表，理由随包。
 
 ### 2.4 S3：裁切与矢量化（切分规则的核心）
@@ -134,7 +134,7 @@
 - ❌ 不收：注文小字（约 1 小字格；源框 max 边 <65px@150dpi 一律视为注文级）、书眉/版心字、版框/界行/页码；
 - ❌ 不补：OCR 补字、补假字形、拿小字顶替大字（D15）；当前发布（v2.6.4）**17,006 字全部 provenance=real**；
 - ❌ 不做「cmap 全覆盖承诺」：D3 的 21,034 全覆盖作废；发布 cmap = 实际真迹字表；
-- 字表基准：canonical 正集 **42,302 条 / 唯一基本区 16,567 字**；目标覆盖 **10,267/16,567 = 61.97%**；基本区 **10,267/20,992 = 48.91%**；缺口 **6,300**。
+- 字表基准：canonical 正集 **42,302 条 / 唯一基本区 16,567 字**；目标覆盖 **10,268/16,567 = 61.98%**；基本区 **10,268/20,992 = 48.91%**；缺口 **6,299**（`release/KangXiKai-v2.6.4/coverage-detail-v264.json`）。
 
 ### 3.2 一条 mapping 记录 = 一个字的一次选用
 
@@ -149,14 +149,14 @@
 
 ### 3.3 选用后的质量闸（收了也不算完）
 
-| 闸 | 检查 | 当前 v2.6.2 基线 |
+| 闸 | 检查 | 当前 v2.6.4 基线 |
 |---|---|---|
 | `font_qa` | 表/cmap==manifest/空字形/bbox/advance/同框 | PASS（同框 0） |
 | `glyph_frame_gate` | TTF 输出字形扫细长直线（只用线段几何） | 0 PASS |
-| `content_loss_gate` | 新旧字形 ink_ratio/IoU（vs v2.5.8） | 18/35（9 字 IoU<0.3，严重度待分桶） |
-| `scan_missing_parts` | 源块组件未被字形覆盖（E36 复刻链；E40 修复扫描侧 precut fail-open） | v2.6.2 发布值 165 字/234 组件；**E40 修复后对 v2.6.2 字体重扫 = 19 字/20 组件**（残余 17 prune_loss + 3 scan 残差；owner 判定 prune 删除正确，不改 prune） |
+| `content_loss_gate` | 新旧字形 ink_ratio/IoU（基线 v2.6.3） | 0（阈值 0；累计 vs v2.5.8=17 单列披露） |
+| `scan_missing_parts` | 源块组件未被字形覆盖（E36 复刻链；E40 修复扫描侧 precut fail-open） | 19 字/20 组件（v2.6.4 披露值；17 prune 判正确 + 3 scan 残差；v2.6.2 旧值 165 字/234 组件不可再当现行口径） |
 | `scan_frame_escape` | 源图块内贯穿线残留 | 0 |
-| `page_geometry_gate` | quad 覆盖/box 坐标/空指派/块∩quad | bad_boxes 0；empty_assign 1,173 |
+| `page_geometry_gate` | quad 覆盖/box 坐标/空指派/块∩quad | bad_boxes 0；empty_assign 1,172（披露） |
 | `provenance_gate` | manifest/mapping/stats 自洽、无拷贝通道 | PASS |
 
 > 发布前还要人工复核包（01-changes / 02-class-sample / 03-regression-random-100）；「闸 PASS」不等于「可签收」，流程见 `docs/WORKFLOW.md`。
@@ -165,7 +165,7 @@
 
 - 補遺/備考（PDF13）不参与正集字表（`docs/reference/CANONICAL-ORDER.md` §3.6）；
 - 总目/检字/卷扉页/部首页标题等非字头内容；
-- 空指派半版（v2.6.2 1,173）不产生字形；缺件旧值 165 是 v2.6.2 发布值，E40 修复扫描侧后重扫为 19 字/20 组件（发布记录只读，以 ERRATA E40 为准）；
+- 空指派半版（v2.6.4 1,172；v2.6.2 旧值 1,173）不产生字形；缺件旧值 165 是 v2.6.2 发布值，E40 修复扫描侧后重扫为 19 字/20 组件（v2.6.4 披露；发布记录只读，以 ERRATA E40 为准）；
 - 9 个隔离字不进入发布字表；
 - 标签错配/无法核实的字：不补假字，按 BF-54 逐字重定位/移出并披露；
 - 未修完的已知债不会因「闸阈值」被写成 0；对外一律披露实际值（`docs/releases/v2.6.4/KNOWN-DEBTS.md`）。
@@ -180,7 +180,7 @@
 4. **注文/邻墨**：pre-cut + 块掩膜 + clean_ink 远碎片规则处理；**不得**为了干净而扩大成「按形状删组件」。
 5. **缺件 165**：v2.6.2 发布值；E40 已定位主因为扫描侧 `precut_masks.apply_precut_masks` 的 `np` NameError 被 `except: pass` 吞掉（crossing 过滤未执行），修复后对同一 v2.6.2 字体重扫 **19 字/20 组件**；残余 17 prune_loss（owner 判 prune 正确、不修）+ 3 scan 残差。**不是字形/cut 规则问题**，见 ERRATA E40。
 6. **标签错配**：属 mapping 选用错误，不是切分问题；按 BF-54 逐字证据处理。
-7. **D23（提案）**：内容闸判据拟改「源墨保真度」，未定稿前沿用内容闸 18/35 的披露口径。
+7. **D23（提案）**：内容闸判据拟改「源墨保真度」，待 owner；未定稿前按现行基线口径执行（v2.6.4：基线 v2.6.3、阈值 0；累计 vs v2.5.8=17 单列披露）。
 
 ---
 

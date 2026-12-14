@@ -11,9 +11,10 @@
 | `release-evidence/` | 4 个曾通过闸历史版本的 gate-report 与 SHA256SUMS |
 | `r01/` | W1 整改回执（2026-12-01；`RCPT-KX-20261201-01`，历史轮次不覆盖） |
 | `review-1213/` | review-1213 自服务自审回执（2026-12-13；`RCPT-KX-20261213-01`；自审，不替代 L2） |
+| `review-1214/` | review-1214 自服务自审回执（2026-12-14；`RCPT-KX-20261214-01`；自审，不替代 L2） |
 
 ## 历史归档（不改写）
-- `_history/`：所有 AUDIT-REPORT / AUDIT-RESPONSE / AUDIT-REBUTTAL / AUDIT-SELF-v* / 核验台账 / 旧计划等（50 个文件），
+- `_history/`：所有 AUDIT-REPORT / AUDIT-RESPONSE / AUDIT-REBUTTAL / AUDIT-SELF-v* / 核验台账 / 旧计划等（51 个文件），
   索引见 `_history/README.md`。
 
 ## 流程约定（自 2026-11-12 起）

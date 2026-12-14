@@ -2,7 +2,7 @@
 
 # 数据、许可与校验和
 
-> **现行状态（2026-12-13，v2.6.4 正式包）**：字体 17,006 字形（headword-only 真迹），基本区 10,268/20,992 = 48.91%，目标字表 10,268/16,567 = 61.98%，缺口 6,299；fast_gate **8/8 PASS**；finalize **19/19 PASS**（披露已知债：缺件 19 字/20 组件 / empty_assign 1,172；字形框线 0、框线逃逸 0、内容 0（基线 v2.6.3））。
+> **现行状态（2026-12-14，v2.6.4 正式包）**：字体 17,006 字形（headword-only 真迹），基本区 10,268/20,992 = 48.91%，目标字表 10,268/16,567 = 61.98%，缺口 6,299；fast_gate **8/8 PASS**；finalize **19/19 PASS**（披露已知债：缺件 19 字/20 组件 / empty_assign 1,172；字形框线 0、框线逃逸 0、内容 0（基线 v2.6.3））。
 > 现行构建输入：`work/lead/page_geometry.jsonl`（E30 扩张版）、`work/lead/mapping_block_v275.jsonl`（17,006 字）、`work/lead/page_line_bands.json`（27 rect）、`work/font/build/manifest_v264.json`；缓存版本 = 算法 sha8 + geometry sha12 + bands sha12；字体 sha `9740e7aa…`。
 > 构建/闸命令见 `docs/PIPELINE.md` §6；本文 §1 的 14 册 PDF 描述仍准确（00–13，3,869 页，12GB）。
 > **字体许可规则**（沿用馆阁体标准）：禁止把专有/商业字体（含系统宋体/黑体）作为发布依据或参照。全管线唯一参考字体 = **霞鹜文楷（LXGW WenKai，OFL 1.1）**，由 `scripts/reffont.py` 统一提供，默认 `work/font/_fonts/LXGWWenKai-Regular.ttf`（复制自馆阁体项目 vendored 文件，不随发布包分发）。参考字体只用于对比分析，不得用于自动删改字形（D20/D21）。
@@ -47,7 +47,7 @@
 | `work/lead/boxes300/` | **字头候选检测**（t1_v2 冻结版，300dpi 渲染、150dpi 当量坐标） |
 | `work/map/charalign14/` | **字符级序列对齐映射**（8 证据通道 + 部界锚点 lead3，42,302 条） |
 | `work/lead/vlm_fp_full.jsonl` | **VLM 注文指纹**转写（32,788 条，Qwen3-VL-2B/MPS） |
-| `work/lead/confirmed_union13.json` / `mapping_verified_all13.jsonl` | **最终入字体字集**（17,121）与 mapping |
+| `work/lead/confirmed_union13.json` / `mapping_verified_all13.jsonl` | v2.4.x 历史字集（17,121）与 mapping；现行映射见 `work/lead/mapping_block_v275.jsonl`（17,006） |
 | `work/font/build/` | 字体构建 cache、TTF、QA 中间产物 |
 | `work/models/`（约 13 GB） | Qwen3-VL-2B / Qianfan-OCR 权重（本地推理，不入库） |
 | `work/t00/` | T0 阶段：280 页抽样/渲染/检测/OCR、金标候选（`data/gold-certified/gold50.json` 为权威副本）、纠偏 |
@@ -56,7 +56,7 @@
 
 ## 4. 复现链
 
-**现行主链（生成发布字体，v2.4.x；逐步见 `docs/_history/COUNTS.md` 各节）**：
+**历史主链（v2.4.x 数据层复现；逐步见 `docs/_history/COUNTS.md` 各节；现行构建/闸命令以 `docs/PIPELINE.md` §6 为唯一权威）**：
 
 ```bash
 # ① 正典序（一次性数据层）
@@ -87,8 +87,8 @@ SOURCE_DATE_EPOCH=1792713600 .venv/bin/python scripts/font_build.py   --mapping 
 ## 5. 许可结论（发布前复核）
 
 - 字形真迹矢量化自 1716 公版刻本扫描件：字形本身公有领域；
-- **当前发布（v2.4.5）不含任何合成字**：17,121 字形全部为真迹矢量化（provenance 全 real）；
-- 未来 GAN 补全（6,219 缺口字）计划从零训练（目标风格=本书字头），若使用 LXGW WenKai 作骨架/垫字，则必须 OFL 1.1 且避开其 RFN（D2）；该路线尚未实施、无合成字形入库；
+- **当前发布（v2.6.4）不含任何合成字**：17,006 字形全部为真迹矢量化（provenance 全 real）；
+- 未来 GAN 补全（当前缺口 6,299 字）计划从零训练（目标风格=本书字头），若使用 LXGW WenKai 作骨架/垫字，则必须 OFL 1.1 且避开其 RFN（D2）；该路线尚未实施、无合成字形入库；
 - 未使用任何商业字库、专有字体或衍生产物；OCR/VLM 仅作对齐与标签证据，不作字形数据源。
 
 ## 参照字体（复核图用，不进入发布字体）

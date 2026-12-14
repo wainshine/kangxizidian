@@ -1,4 +1,4 @@
-# docs/ 文档地图（2026-12-13）
+# docs/ 文档地图（2026-12-14）
 
 > 先看这一页，再按「必读顺序」读。**docs/ 里 90% 的文件不需要使用者看**：
 > 用户只需要根 `README.md`；接手/审计者看下面「必读 5 个」；其余按需查。
@@ -21,7 +21,7 @@
 | 使用者（安装/使用字体） | 根 `../README.md` |
 | 新接手的开发者（30 分钟） | `README.md`（本页）→ `LAYOUT.md` → `ARCHITECTURE.md` → `METHOD.md` → `PROJECT-STATE.md` → `PIPELINE.md` |
 | 发布/发版 | + `WORKFLOW.md` → `reference/RELEASE-METRICS.md` → `releases/v<ver>/` |
-| 审计 | + [review-1213 自审回执](../audit/review-1213/AUDIT-RECEIPT.md)、[W1 审计回执](../audit/r01/AUDIT-RECEIPT.md)、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
+| 审计 | + [review-1214 自审回执](../audit/review-1214/AUDIT-RECEIPT.md)、[review-1213 自审回执](../audit/review-1213/AUDIT-RECEIPT.md)、[W1 审计回执](../audit/r01/AUDIT-RECEIPT.md)、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
 
 ## 二、文档地图（分层：必读 / 权威 / 工作 / 参考 / 发布 / 历史）
 

@@ -3,6 +3,8 @@
 > 本文是**唯一待修复清单**：来源 = 第 3 代两份审计（GLM/DSH）+ 已知债 + 流程缺口。
 > 规则：每项写清「证据 / 修法 / 验收 / 轮次」；修复后改状态为 ✅ 并注明 commit/证据，不删除记录。
 > 状态：`P0` 阻塞发布 / `P1` 下一轮必修 / `P2` 可随轮次修 / `ACCEPT` 明确接受不修。
+>
+> **2026-12-14 当前口径（v2.6.4）**：17,006 字；内容 0（基线 v2.6.3；累计 vs v2.5.8=17 单列披露）；缺件 19 字/20 组件；empty_assign 1,172；字形框线/框线逃逸 0；fast_gate 8/8 PASS；finalize 19/19 PASS。数字来源：`release/KangXiKai-v2.6.4/coverage-detail-v264.json`、`gate-report-v264.json`、`FINALIZE.json`；下方带日期的旧值（§0/§8/§10 等）按历史快照保留，现行数字以 `docs/PIPELINE.md` §7 为准。
 
 ## 0. 总览（2026-11-13 梳理后）
 
@@ -51,7 +53,7 @@
 | ID | 问题 | 证据 | 修法 | 验收 | 轮次 |
 |---|---|---|---|---|---|
 | BF-10 | **闸契约仍可被绕过**：可选闸省略即 PASS；阈值=观测值（35/35、153/153、1200/1200）零余量；`doc_check` 不做数字对账 | 审计 GLM/DSH P1 | 候选/里程碑强制 full gate；阈值模式要求记录「上一版数字+delta」，零余量必须披露；doc_check 校验 README/QA 数字与 gate-report 一致 | 缺项即 FAIL；数字不一致即 FAIL | CS1 |
-| BF-11 | **有 quad 但 0 指派的半版 1,173**（原条目「343 页无 quad/影响 238 字」已失效：`missing_quad_chars=0`，无字形落无 quad 页） | `page-geometry-gate-v262.json`、`empty-assign-triage-v262.json` | 668 个 vol 01–12 半版重跑检测/映射（含 01_0006 L「一」）；504 个 vol 00/13 口径待 owner；40 无 lattice 半版待核 | empty_assign→0 或经 owner 同意的披露；覆盖/缺口重算 | CS3 |
+| BF-11 | **有 quad 但 0 指派的半版 1,172（v2.6.4）**（原条目「343 页无 quad/影响 238 字」已失效：`missing_quad_chars=0`，无字形落无 quad 页） | `page-geometry-gate-v264.json`、`empty-assign-triage-v262.json` | 668 个 vol 01–12 半版重跑检测/映射（含 01_0006 L「一」）；504 个 vol 00/13 口径待 owner；40 无 lattice 半版待核 | empty_assign→0 或经 owner 同意的披露；覆盖/缺口重算 | CS3 |
 | BF-12 | **扫描结果未绑定字体 SHA**（早期扫描早于字体；reuse 无校验） | 审计 DSH P1 | 新增 `gate_binding.py`：扫描/内容输出旁写 `<out>.sha256`（font/manifest/mapping/geometry/参考字体/脚本 sha + argv + git）；快闸/全闸复用前校验，缺失或不匹配 → FAIL | ✅ **完成（2026-11-12）**：`validate_reuse` 单测（换字体→不通过）；内容/缺件/框线闸均已接入 | CS1 |
 | BF-13 | **页级几何与 pre-cut 不变量冲突**：主链仍调 `strip_border_lines`（形状删线） | 200 字 A/B（`strip-border-ab-v4.json`）；E29 全量 A/B：strip 关→12 处框线→并入页级线条带（26 rect）后 glyph_frame=0、内容 0 回归 | 按 D22 原定路径：pre-cut 达标后摘除 strip，`FONT_STRIP_BORDER` 仅留复现口 | ✅ **完成（2026-11-13，E29/D22）**：strip 默认关闭；候选 sha `f901c9d4…`；fast_gate 8/8 PASS | CS2 |
 | BF-14 | **Songti 专有字体依赖** | 审计 E8；2026-11-12 全管线替换完成 | 新增 `scripts/reffont.py`（唯一参考字体：霞鹜文楷 OFL）并替换 font_qa/refgate/refgate2/scan_distort/fidelity_eval/scan_missing_parts/font_norm/review_sheet/owner_defect_sheet + 3 个 legacy 标注脚本；font_qa 孔洞对照删除（D21） | 构建/闸/报告脚本无 Songti/Hiragino 依赖 | ✅ 完成（2026-11-12） |
@@ -98,14 +100,14 @@
 | BF-31 | **部界锚点口径不可全信**：39/39 系循环论证；09–11/13 卷锚点缺失 | SCRIPTS §8-3；PROJECT-STATE | 严格版锚点重校验（`validate_anchors3` 思路，禁止块内取墨再判块内）；补 4 卷锚点 | 严格校验 PASS；锚点作为 mapping 回归基线 | CS2/CS5 |
 | BF-32 | **标签精度敞口**：VLM top-1 84.6%（n=13，宽 CI）→ 约 1,400–1,500 字级风险 | OCR-OPTIONS/历史记录；PROVENANCE 精度说明 | 独立抽样验证（扩大 n，按卷/部首分层）；高风险字进隔离或复核 | 抽样报告落盘；敞口区间更新并披露 | CS5（里程碑硬条件） |
 | BF-33 | **DATA 源扫描件来源/许可信息**（渠道已确认=书格 shuge.org；影印出版者/扫描者/条款细节待补） | owner 2026-11-12 确认渠道；docs/DATA.md §1 已写 | 补影印出版/扫描者信息与站点条款；进包 PROVENANCE | DATA §1 完整；许可声明可追溯 | CS5/材料（部分完成） |
-| BF-34 | **D19 缺口分桶清单旧口径**：`v245_gan_targets.json`=6,214 vs 当前缺口 **6,300** | SCRIPTS §8-5 | 若仍采用 D19 分桶策略，用 `scripts/provenance/lead_gan_targets.py` 重生成 | 清单与当前缺口一致，随包 | P2（策略相关） |
+| BF-34 | **D19 缺口分桶清单旧口径**：`v245_gan_targets.json`=6,214 vs 当前缺口 **6,299** | SCRIPTS §8-5 | 若仍采用 D19 分桶策略，用 `scripts/provenance/lead_gan_targets.py` 重生成 | 清单与当前缺口一致，随包 | P2（策略相关） |
 | BF-35 | **SCRIPTS §8 的 6 处旧方法 A/B 未做** | SCRIPTS §8/§7.3 | 暂缓：方法与现架构（pre-cut/源码 bbox 归一）无关；如恢复研究再排期 | 决策记录（DECISIONS 追加） | P2（研究，暂缓） |
 | BF-36 | **代码-文档不一致**：`detect_blocks` docstring「留边≥4%」实现未设阈值 | SCRIPTS §8-1 | 改代码实现阈值或改 docstring；不得留双口径 | 文档=行为 | P2 |
 | BF-37 | **复核包脚本化**：已简化为 3 件（`01-changes` / `02-random100` / `ledger.tsv`），`scripts/make_round_pack.py` 一条命令生成；其余图按需 | WORKFLOW §6；`work/review/round-002/` | 保持 3 件不膨胀 | 任一轮一条命令生成 3 件 | ✅ 完成（2026-11-12） |
 | BF-38 | **术语检查器缺失**（GLOSSARY 未落地为检查；版本命名/禁用词） | PROJECT-AUDIT §4；馆阁体对照 | `check_terms.py`（计划新增，BF-38）：检查 docs/代码/包内文档禁用词与命名；接进快闸 | 检查器存在且 0 违规（或白名单） | P1（流程） |
 | BF-39 | **里程碑治理未机器化**：无「里程碑条件文件」，release_gate 不校验收否满足 | WORKFLOW §7 | 增加 `milestone.json`（P0 清零/已知债冻结/owner 签核/结构冻结）+ gate 校验 | 缺 milestone.json 或条件不满足 → 拒发正式包 | P1（流程） |
 | BF-40 | **lsb/归一化口径历史差异未声明**：v2.5.6 曾 974 字 lsb 重算；当前由轮廓决定（PIPELINE §S3 已改为现行口径说明，BUILD-12） | SCRIPTS §8bis | 核对当前构建 lsb 分布并写入 QA 基线；文书已完成 | 抽样验证 + QA 记录 | P2 |
-| BF-41 | **缺口 6,300 的处理策略未定**：headword-only 不补假字 vs D19 重定位/GAN 目标 | DECISIONS D19；PROJECT-STATE | owner 决定是否/如何补缺口；若做，先定验收与许可 | 策略记录（DECISIONS 追加） | P1（策略，待 owner） |
+| BF-41 | **缺口 6,299 的处理策略未定**：headword-only 不补假字 vs D19 重定位/GAN 目标 | DECISIONS D19；PROJECT-STATE | owner 决定是否/如何补缺口；若做，先定验收与许可 | 策略记录（DECISIONS 追加） | P1（策略，待 owner） |
 | BF-42 | **候选版本流程三件套的自动化**（与 BF-18 代码检查配套）：目前手工写 cs/version-artifacts | WORKFLOW §10bis | 提供 `new_candidate.py` 模板生成三件套骨架 | 新版本三件套由工具生成 | P2（流程） |
 
 ## 6. 合并说明（历史遗留 → 已有条目）
@@ -131,10 +133,10 @@
 5. **CS3**：BF-05 内容 35→0 + BF-06 缺件（构建侧插桩，E39）；
 6. **CS4/CS5**：BF-16/BF-15 + 历史硬条件 BF-29/30/31/32/33 + 流程 BF-38/39 + 策略 BF-41/42 → 1–2 天。
 
-> 合计未完成 **39 条**（见 §0 与 §10）。当前发布候选 sha `a8bb87d9…`（17,005 字）：fast_gate **8/8 PASS**；全闸 **9 PASS / 2 FAIL**
-> （缺件 165、页几何 empty_assign 1,173，均披露；字形框线 0、框线逃逸 0、内容 18）。下一步：v2.6.x 小修（BF-54 标签 11、BF-06 缺件 165）→
-> v2.6.3 = 2.6 补丁线首批（BF-06 缺件 165、BF-54 标签 11）；empty_assign 668 半版补映射（含 01_0006 L「一」）
-> + D23 owner 决策 + CS4/CS5 硬条件 → 滚动到后续 patch；硬条件全满足时把当时 patch 定为里程碑正式版。
+> **2026-11-13 时点**：合计未完成 **39 条**（见 §0 与 §10）；当时发布候选 sha `a8bb87d9…`（17,005 字）：fast_gate **8/8 PASS**；全闸 **9 PASS / 2 FAIL**
+> （缺件 165、页几何 empty_assign 1,173，均披露；字形框线 0、框线逃逸 0、内容 18）。
+>
+> **2026-12-14 更新（v2.6.4）**：v2.6.4 已发布（sha `9740e7aa…`，17,006 字；内容 0（基线 v2.6.3）、缺件 19 字/20 组件、empty_assign 1,172、字形框线/框线逃逸 0；fast_gate 8/8 PASS；finalize 19/19 PASS）；v2.6.3/v2.6.4 已完成 BF-54/BF-06/BF-61 代码修复等项。下一步见 §10-D；硬条件全满足时把当时 patch 定为里程碑正式版。
 
 ## 9. 维护规则
 
@@ -155,18 +157,18 @@
 
 ## 10. 2026-11-13 梳理：剩余执行清单（权威）
 
-> 依据：BACKLOG 60 条 + 第 3 代审计 86 findings（`work/lead/audit3-findings-map.jsonl`）+ E24–E34 落地结果 + 当前候选闸况。
+> 依据：BACKLOG 60 条 + 第 3 代审计 86 findings（`work/lead/audit3-findings-map.jsonl`）+ E24–E34 落地结果 + 2026-11-13 时点候选闸况；v2.6.4 当前口径见文首 2026-12-14 注记。
 
 ### 10-A 需执行 · 里程碑阻塞（多需 owner 决策或数据动作）
 
 | ID | 事项 | 状态/证据 | 下一步 |
 |---|---|---|---|
-| BF-11 | **empty_assign 1,173**：有 quad 无 mapping 行；vol 01–12 668（651 有 lattice，含 01_0006 L「一」）、vol 00/13 504、无 lattice 40 | `empty-assign-triage-v262.json`；页几何唯一严格 FAIL | 669 个重跑检测/映射（真迹）；504 口径待 owner；40 待核 |
+| BF-11 | **empty_assign 1,172（v2.6.4）**：有 quad 无 mapping 行；vol 01–12 668（651 有 lattice，含 01_0006 L「一」）、vol 00/13 504、无 lattice 40 | `empty-assign-triage-v262.json`；`page-geometry-gate-v264.json`（披露） | 668 个重跑检测/映射（真迹）；504 口径待 owner；40 待核 |
 | BF-06 | **缺件 165**（E37 后；旧 32/827/1,200 不计）。**T1 根因=扫描侧 precut fail-open（E40）**，修复后 v2.6.2 字体重扫 **19 字/20 组件**；v2.6.3 同集 | `work/lead/v263-T1-BF06-report.md`；E40；missing_scan_v263-clean.jsonl | v2.6.3 完成（残余 17 prune 判正确 + 3 scan 残差披露）；prune-by-design 归类留 v2.6.4 |
 | BF-61 | **mapping 生成器坐标系（BUILD-404）**——全量 mapping 重生成的硬前置 | audit4 BUILD-404；模拟 999 改动/192 越界 | v2.6.4 修 M/Minv + L0 断言；**修好前禁止重跑全量 mapping/补 668 半版** |
-| BF-05 | **内容判据 D23（待 owner）**：content 18/35（阈值披露）；E31 证明大部分是跨架构归一化差异 | `content-aspect-analysis-v262.json` | owner 确认改「源墨保真度」后实现 gate v2 |
+| BF-05 | **内容判据 D23（待 owner）**：v2.6.4 content 0（基线 v2.6.3；累计 vs v2.5.8=17 单列披露）；旧 18/35 为 v2.6.2 时点；E31 证明旧差异大部分是跨架构归一化 | `content-loss-v263-v264.json`、`content-aspect-analysis-v262.json` | owner 确认改「源墨保真度」后实现 gate v2 |
 | BF-16 | **高频缺 23**：16 在目标缺口、7 异体口径 | `high_freq_gap.json`（2026-11-13 复核） | 与 empty_assign 合并处理；7 字口径 owner |
-| BF-41 | **缺口 6,300 策略** | 与 D23/BF-16 联动 | owner 决策 |
+| BF-41 | **缺口 6,299 策略** | 与 D23/BF-16 联动 | owner 决策 |
 | BF-04/17/18/24 | 新包材料/finalize：材料数字同源、三件套、01-changes 重生成 | BF-04 旧包不可签收（ACCEPT）；新包未做 | 里程碑前一次性生成 |
 | BF-29/30/31/32/33 | 硬条件：隔离 9、100 字签核、锚点、精度敞口、DATA 许可 | 见 §5 | CS4/CS5 |
 
@@ -186,6 +188,8 @@
 | BF-21/40 | coverage JSON 字段命名、lsb 口径基线 | 材料前清理 |
 
 ### 10-C 已完成 / 失效 / 改写（不再重复执行）
+
+> 以下为 2026-11-13 时点口径；v2.6.4 当前数字（17,006 字 / 内容 0 / 缺件 19 字/20 组件 / empty_assign 1,172 / 缺口 6,299）见文首 2026-12-14 注记。
 
 1. **已完成待勾销（E24–E37）**：BF-03（E30 quad 扩张 bad_boxes→0）、BF-07（E27/E33/E37 字形框线→0；框线逃逸 153→0）、BF-13（E29 strip 摘除）、BF-20（char_diff quarantine）、BF-53（E27 线条带）、BF-57/58（发布材料/披露阈值）、BF-01/02/08/09/12/14/22/37/43/45/46/48/50（早期）。
 2. **已完成待勾销（E35/E36，2026-11-13）**：缺件扫描配准重写（复刻构建最终墨迹链；827→32，interior 0；sidecar 绑定 build_stats）。

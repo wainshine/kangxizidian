@@ -10,6 +10,7 @@
 ### 变更
 
 - 新增根入口文档 `HANDOVER.md`、`CHANGELOG.md`、`CONTRACTS.md`、`project.md` 与版本唯一源 `VERSION`；补 `.gitignore` 凭据规则；W1 非代码整改，不改字体/数据（验证：`python3 ../yiAgent/scripts/audit_projects.py --projects kangxizidian`）。
+- review-1214 自审治理（2026-12-14）：AGENTS Git 授权口径补 review-1214、HANDOVER 轮次/基线/验证刷新；`audit/README` 与 `docs/README` 收录 review-1214 回执并修正 `_history/` 文件数（50→51）；类级清理现行文档 v2.6.4 数字/指针旧口径（DATA/LAYOUT/DECISIONS/BACKLOG/SCRIPTS/EXPERIMENTS/AGENTS）；仅文档/规则文本，不改字体/数据/发布包/业务代码（验证：`bash scripts/check.sh`；`python3 ../yiAgent/scripts/project_selfcheck.py --project kangxizidian --run-tests --history --json`）。
 
 ## [2.6.4] - 2026-11-15
 
