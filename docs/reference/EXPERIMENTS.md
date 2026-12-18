@@ -40,9 +40,9 @@
 | 变更集 | 内容 |
 |---|---|
 | `cs-20261112-auditfix` | 审计修复（三闸/绑定/构建硬化等） |
-| `cs-20261112-cs1a` · `cs1b` · `cs1p5-sameblock` | CS1 构建链/同块修复 |
+| `cs-20261112-cs1a` · `cs-20261112-cs1b` · `cs-20261112-cs1p5-sameblock` | CS1 构建链/同块修复 |
 | `cs-20261112-refqa` | 参考字体统一（D21） |
-| `cs-20261113-cs2-linemask` | 页级直线 mask（E24） |
+| `cs-20261112-cs2-linemask` | 页级直线 mask（E24） |
 | `cs-20261113-cs2-strip-ab` | strip 关闭 A/B（E29） |
 | `cs-20261113-cs2-quad-expand` | quad 扩张（E30） |
 | `cs-20261113-cs3-scan-precut-align` | 扫描口径对齐（E32） |
