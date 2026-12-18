@@ -373,7 +373,7 @@ check_release.py --repo /Users/wainshine/newAI/kangxizidian → 退出 1：阻�
 
 - **未提交改动**：无；回执所在收口提交后 `git status --short` 为空。
 - **环境差异**：本机 `work/` 输入与 `release/KangXiKai-v2.6.4/` 均在位；本轮未重跑 `font_build`/`fast_gate`/`release_gate`（不动业务代码/数据/发布包）；发布包仍为 2026-11-15 finalize 的 v2.6.4，`verify_release` 独立复核 PASS（38 files，zip sha `82dc5b…`）。
-- **凭据/隐私**：`check_secrets --path /Users/wainshine/newAI/kangxizidian --history --fail-on high` → 0 未处置风险（扫描 523 个文本文件、跳过 77 个、18 个 >1024KB 文本盲区已登记，未写成“全量已清”）；未使用 `--exclude`。
+- **凭据/隐私**：`check_secrets --path /Users/wainshine/newAI/kangxizidian --history --fail-on high` → 0 未处置风险（含本回执后扫描 524 个文本文件、跳过 77 个、18 个 >1024KB 文本盲区已登记，未写成“全量已清”）；未使用 `--exclude`。
 - **范围外发现**：`check_boundary --all` 基线含本仓 2 条历史 COD-11（`scripts/oneoff/deepseek_ocr_pages.py:14`、`scripts/reffont.py:33` 引用他仓 guangeti 绝对路径）；已在基线、属业务代码，本轮不改，留待治理/项目另行评估。
 - **边界未变**：治理仓未改/未提交/未 push/未 tag/未改 registry；本仓未动 tag、`release/`、`work/` 数据、字体、业务代码；未 `pull`/`push`/`reset`/`checkout`/改历史；作者 `yiAgent`，body 带 `AI-Harness`/`AI-Model` trailer。
 - **自审局限**：本回执由整改同一会话出具，属 L1 自审，不替代 L2 独立审计；子智能体只读复核只用于发现漂移线索，结论经主会话复算。
@@ -422,7 +422,7 @@ cd /Users/wainshine/newAI/yiAgent && python3 scripts/project_selfcheck.py --proj
 
 其他门禁（2026-12-18 19:36–19:40）：
 bash scripts/check.sh → SMOKE PASS（退出 0）
-python3 scripts/check_secrets.py --path /Users/wainshine/newAI/kangxizidian --history --fail-on high → 0 未处置风险；523 文本、77 跳过、18 个 >1MB 盲区
+python3 scripts/check_secrets.py --path /Users/wainshine/newAI/kangxizidian --history --fail-on high → 0 未处置风险；524 文本、77 跳过、18 个 >1MB 盲区
 python3 scripts/check_boundary.py --all --baseline registry/boundary-baseline.json → 基线 70｜新增 0｜已修复 0
 .venv/bin/python scripts/verify_release.py ... → VERIFY PASS；files=38；zip sha 82dc5b344e796ccd8e46802f339af429129b65bba5ce7cc0e30785c491ccb732
 python3 scripts/check_release.py --repo /Users/wainshine/newAI/kangxizidian → 退出 1：1 阻断（tag 非 annotated）+ 4 条警告（继承，见 §4）

@@ -16,7 +16,7 @@
 | Git 分支 / HEAD | `main` / 本文件所在提交（review-1218 自审整改/收口提交；以 `git log -1` 为准） |
 | 未提交改动 | 无（交付回执时 `git status --porcelain` 为空） |
 | 版本域 | 产品版本（字体发布） |
-| 最近一次验证 | review-1218 自审（`2026-12-18`）：`project_selfcheck --project kangxizidian --history --run-tests` **PASS**（audit/handover/drift/secrets/test-gate/evidence-dir 全 0）；`check_links` **0 断链**；`check_secrets --history` **0 未处置风险**（523 文本、77 跳过、18 个 >1MB 文本盲区如实登记）；`check_boundary --all` **新增 0**（基线 70，含本仓 2 条历史 COD-11）；冒烟 `bash scripts/check.sh` **SMOKE PASS**；`verify_release` **PASS**（38 files，zip sha `82dc5b…`）；`check_release` **1 阻断 + 4 条警告**（tag 类型/发布记录，待业主，未掩盖）；31 个顶层脚本 `py_compile` 通过；交付收口提交后复跑 `project_selfcheck --history --run-tests` **PASS**（dirty=false、audit_projects issues=0） |
+| 最近一次验证 | review-1218 自审（`2026-12-18`）：`project_selfcheck --project kangxizidian --history --run-tests` **PASS**（audit/handover/drift/secrets/test-gate/evidence-dir 全 0）；`check_links` **0 断链**；`check_secrets --history` **0 未处置风险**（524 文本、77 跳过、18 个 >1MB 文本盲区如实登记）；`check_boundary --all` **新增 0**（基线 70，含本仓 2 条历史 COD-11）；冒烟 `bash scripts/check.sh` **SMOKE PASS**；`verify_release` **PASS**（38 files，zip sha `82dc5b…`）；`check_release` **1 阻断 + 4 条警告**（tag 类型/发布记录，待业主，未掩盖）；31 个顶层脚本 `py_compile` 通过；交付收口提交后复跑 `project_selfcheck --history --run-tests` **PASS**（dirty=false、audit_projects issues=0） |
 | 已知失败/报错 | 无运行失败；未闭环项：tag v2.6.2/3/4 为 lightweight（VER-12，待业主）、`registry/releases.yaml` 无本仓条目（治理侧只读）、v2.6.4 发布记录缺 SHA256SUMS/回滚/校验段（已冻结，待业主） |
 | 后台任务 | 无 |
 | 环境状态 | `.venv` 就绪；`work/` 输入约 41 GB 在本机；`康熙字典/` PDF 约 12 GB 不入库；`.git` 约 2.6 MB |
@@ -127,7 +127,7 @@ cd /Users/wainshine/newAI/kangxizidian
 |---|---|---|---|
 | 冒烟 | `bash scripts/check.sh` | `SMOKE PASS`，退出 0 | `2026-12-18` 通过（退出 0） |
 | 项目自检 | `project_selfcheck.py --project kangxizidian --history --run-tests --json` | `result: PASS`（6 项检查） | `2026-12-18` 通过（audit_evidence_dir 无 evidence/） |
-| 历史密钥 | `check_secrets.py --path /Users/wainshine/newAI/kangxizidian --history --fail-on high` | 0 未处置风险 | `2026-12-18` 通过（523 文本、77 跳过；18 个大文件盲区已登记） |
+| 历史密钥 | `check_secrets.py --path /Users/wainshine/newAI/kangxizidian --history --fail-on high` | 0 未处置风险 | `2026-12-18` 通过（524 文本、77 跳过；18 个大文件盲区已登记） |
 | 发版就绪 | `check_release.py --repo /Users/wainshine/newAI/kangxizidian` | 已知项：1 阻断（tag 类型）+ 4 条警告（tag 不在 HEAD 属正常 + 3 项冻结记录）；其余 0 | `2026-12-18` 如实记录（待业主，见 review-1218 回执 §4） |
 | 发布包终验 | `verify_release.py --dir ... --zip ...` | 退出 0，SHA/zip/FINALIZE 一致 | `2026-12-18` 通过（`VERIFY PASS`，38 files，zip sha `82dc5b…`） |
 | 文档断链 | `check_links.py --root /Users/wainshine/newAI/kangxizidian` | 0 断链 | `2026-12-18` 通过（具体计数见 review-1218 回执 §6） |
