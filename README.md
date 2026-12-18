@@ -131,11 +131,11 @@ bash scripts/check.sh
 # 期望：SMOKE PASS，退出 0；失败时打印第一处不一致（版本/A0 入口/HANDOVER 五段/.gitignore/FINALIZE 绑定）
 ```
 
-**当前轮次（review-1214，2026-12-14）**：自服务治理自审，仅文档/规则/索引对齐，不改字体/数据/发布包/业务代码。
-门禁与测试声明（实测，2026-12-14）：`bash scripts/check.sh` → `SMOKE PASS`（退出 0）；治理侧自服务自检
+**当前轮次（review-1218，2026-12-18）**：自服务治理自审，仅文档/规则/索引对齐，不改字体/数据/发布包/业务代码。
+门禁与测试声明（实测，2026-12-18）：`bash scripts/check.sh` → `SMOKE PASS`（退出 0）；治理侧自服务自检
 `cd /Users/wainshine/newAI/yiAgent && python3 scripts/project_selfcheck.py --project kangxizidian --run-tests --history --json`
 → `result: PASS`（`audit_projects` issues=0；无 `evidence/`；`check_handover` 不合格 0；`check_drift` 0 项；`check_secrets` 0 风险；`check_test_gate` 执行 `bash scripts/check.sh → exit 0`）；
-完整验证见 [HANDOVER.md](HANDOVER.md) §4；自审回执见 [audit/review-1214/AUDIT-RECEIPT.md](audit/review-1214/AUDIT-RECEIPT.md)。
+完整验证见 [HANDOVER.md](HANDOVER.md) §4；自审回执见 [audit/review-1218/AUDIT-RECEIPT.md](audit/review-1218/AUDIT-RECEIPT.md)。
 
 完整验证（本机 `work/` 输入就绪时）：`font_qa` + `fast_gate` 命令见 [HANDOVER.md](HANDOVER.md) §4；
 发布包终验用 `scripts/verify_release.py`（同上）。改动后至少跑冒烟 + 受影响部分，全量闸只在发版前/审计前跑。

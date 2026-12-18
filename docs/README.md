@@ -1,7 +1,7 @@
-# docs/ 文档地图（2026-12-14）
+# docs/ 文档地图（2026-12-18）
 
 > 先看这一页，再按「必读顺序」读。**docs/ 里 90% 的文件不需要使用者看**：
-> 用户只需要根 `README.md`；接手/审计者看下面「必读 5 个」；其余按需查。
+> 用户只需要根 `README.md`；接手/审计者看下面「必读 6 个」；其余按需查。
 
 ## 零、仓库根入口（不在 docs/，先看）
 
@@ -21,7 +21,7 @@
 | 使用者（安装/使用字体） | 根 `../README.md` |
 | 新接手的开发者（30 分钟） | `README.md`（本页）→ `LAYOUT.md` → `ARCHITECTURE.md` → `METHOD.md` → `PROJECT-STATE.md` → `PIPELINE.md` |
 | 发布/发版 | + `WORKFLOW.md` → `reference/RELEASE-METRICS.md` → `releases/v<ver>/` |
-| 审计 | + [review-1214 自审回执（本轮）](../audit/review-1214/AUDIT-RECEIPT.md)、[review-1213 自审回执（上一轮）](../audit/review-1213/AUDIT-RECEIPT.md)、[W1 审计回执](../audit/r01/AUDIT-RECEIPT.md)、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
+| 审计 | + [review-1218 自审回执（本轮）](../audit/review-1218/AUDIT-RECEIPT.md)、[review-1214 自审回执（上一轮）](../audit/review-1214/AUDIT-RECEIPT.md)、[review-1213 自审回执](../audit/review-1213/AUDIT-RECEIPT.md)、[W1 审计回执](../audit/r01/AUDIT-RECEIPT.md)、`reference/WORK-MAP.md`、`reference/SCRIPTS.md`、`BACKLOG.md`、`VERSION-HISTORY.md`、`ERRATA.md` |
 
 ## 二、文档地图（分层：必读 / 权威 / 工作 / 参考 / 发布 / 历史）
 
@@ -53,7 +53,7 @@
 | `BACKLOG.md` | 唯一待办清单（P0/P1/P2/ACCEPT） |
 | `VERSION-HISTORY.md` | 逐版变更（append-only） |
 | `ERRATA.md` | 历史错误/作废数字/考古避坑（append-only） |
-| `reference/EXPERIMENTS.md` | 实验与探索索引（E1–E37、changesets、失败实验） |
+| `reference/EXPERIMENTS.md` | 实验与探索索引（E1–E44、changesets、失败实验） |
 
 ### D. 参考手册（查阅型，平时不用读）
 

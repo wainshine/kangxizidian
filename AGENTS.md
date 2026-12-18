@@ -20,7 +20,7 @@
 
 ## 1. 硬性约束（违反即事故）
 
-- **git 写操作**：**只禁 `pull`/`push`/`reset`/`checkout`/改历史**；本地 `add`/`commit` 允许（作者 `yiAgent` + `AI-Harness`/`AI-Model` trailer）；不要求 GitHub CLI，GitHub Desktop 可用；**pull 不是 commit 前置**（D-032/GIT-08）。存量治理轮次（review-1213 / review-1214）在业主授权下可在本地 `main` commit（不 push，D-033）；新编码任务默认 `feat/`/`fix/` 短分支。
+- **git 写操作**：**只禁 `pull`/`push`/`reset`/`checkout`/改历史**；本地 `add`/`commit` 允许（作者 `yiAgent` + `AI-Harness`/`AI-Model` trailer）；不要求 GitHub CLI，GitHub Desktop 可用；**pull 不是 commit 前置**（D-032/GIT-08）。存量治理轮次（review-1213 / review-1214 / review-1218）在业主授权下可在本地 `main` commit（不 push，D-033）；新编码任务默认 `feat/`/`fix/` 短分支。
 - **禁止专有/商业字体作为依据**（含系统自带宋体/黑体）：全管线唯一参考字体 = **霞鹜文楷（LXGW WenKai，OFL）**，由 `scripts/reffont.py` 统一提供（默认 `work/font/_fonts/LXGWWenKai-Regular.ttf`，不随包分发）；任何脚本不得再新增专有字体路径。
 - **不数孔洞/连通分量评判字形**（D21）：刻本为雕刻常断笔，孔洞缺失/连通分量偏多/碎片都是工艺特征，不是缺陷信号；字形质量由 pre-cut 几何 + `glyph_frame_gate`（线段几何）+ 内容/缺件闸承担。
 - **并发上限**：同时最多 **10 个 worker**，总 CPU ≤ 2000%。多进程脚本必须设 `OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=1`，worker 内 `cv2.setNumThreads(1)`；启动后核对 CPU。默认 `FONT_BUILD_WORKERS=10`。
@@ -29,15 +29,16 @@
 - **字表口径**：headword-only（只收字头真迹，不收注文小字、不补假字形；D15）；字头 = **2×2 小字格块**。
 - **版面排除**：版框/页边黑带/界行必须在**裁切阶段**排除（pre-cut），禁止「切进来再擦」（owner 明令）。
 - **修复纪律**：一类问题一次修（类级）；**禁止单字补丁**；**禁止 restore/overlay 整字拷贝旧字形**（会把旧框线带回）。
-- **代码布局（owner 2026-11-14）**：`scripts/` 顶层只放现行管线（31 个 .py，2026-12-13 实测；清单见 `docs/reference/SCRIPTS.md` §0.1.1）；一次性脚本从开始就放 `scripts/oneoff/`；数据 provenance 放 `scripts/provenance/`；`_archive/` 只冻结历史、不再作日常归档。禁止把一次性脚本放顶层或用完丢 archive。
+- **代码布局（owner 2026-11-14）**：`scripts/` 顶层只放现行管线（31 个 .py，2026-12-18 复核；清单见 `docs/reference/SCRIPTS.md` §0.1.1）；一次性脚本从开始就放 `scripts/oneoff/`；数据 provenance 放 `scripts/provenance/`；`_archive/` 只冻结历史、不再作日常归档。禁止把一次性脚本放顶层或用完丢 archive。
 - **数字来源**：任何写进文档/报告的数字必须来自闸输出或可复算命令；没有证据就写「待验证」。
 - **发布口径**：候选不进 `release/`；只有**里程碑**才打正式包；正式包必须来自 **clean git tree**，SHA 覆盖 gate-report，finalize 后不再改包内文件。
 
-## 2. 当前状态（2026-12-14，v2.6.4 已发布）
+## 2. 当前状态（2026-12-18，v2.6.4 已发布）
 
 - **W1 整改（2026-12-01）**：根入口四件套（`HANDOVER`/`CHANGELOG`/`CONTRACTS`/`project.md`）+ `VERSION=2.6.4` + `.git` 12.23GiB→2.6MB 已落地；逐条证据见 `audit/r01/AUDIT-RECEIPT.md`；不改业务代码/数据。
 - **review-1213 自审（2026-12-13）**：补 TST-05 冒烟入口 `scripts/check.sh`；刷新现行状态文档（PIPELINE/DATA/PROJECT-STATE/ARCHITECTURE/METHOD/LAYOUT/PLAN）与脚本清单；回执 `audit/review-1213/AUDIT-RECEIPT.md`；tag 非 annotated 与发布台账缺失登记为待业主项（不改已发布 tag）。
 - **review-1214 自审（2026-12-14）**：自服务治理轮次（`project_selfcheck --run-tests --history` **PASS**）；对齐 Git 授权口径、HANDOVER 轮次与索引（audit/README、docs/README），类级修正现行文档的 v2.6.4 数字/指针漂移（DATA/LAYOUT/DECISIONS/BACKLOG/SCRIPTS/EXPERIMENTS）；回执 `audit/review-1214/AUDIT-RECEIPT.md`。不改业务代码/字体/数据/`release/`/tag，不改治理仓。
+- **review-1218 自审（2026-12-18）**：自服务治理轮次（`project_selfcheck --run-tests --history` **PASS**）；刷新轮次指针（AGENTS/HANDOVER/README/docs README/audit README/CHANGELOG），类级修正现行文档计数/状态漂移（ARCHITECTURE/SCRIPTS 脚本数 31/33、release-evidence 5 版、WORK-MAP/VERSION-HISTORY 当前标记、PROJECT-STATE、PLAN-v2.6.3、EXPERIMENTS、WORKFLOW §11、CHANGELOG FINALIZE 指针、docs README 必读 6 个）；回执 `audit/review-1218/AUDIT-RECEIPT.md`。不改业务代码/字体/数据/`release/`/tag，不改治理仓。
 - **v2.6.4 已发布（2026-11-15）**：`release/KangXiKai-v2.6.4/` + `.zip`；font sha `9740e7aa…`（17,006 字）；修正「字」mapping 选错源框（真字头 03_0007 L，非 prune）与古文异体标签 4 字（凔/濬/眞/䞯）；glyph_diff changed 5 / added 0 / removed 0；内容 0（基线 v2.6.3）、缺件 19/20、empty_assign 1,172、字形框线/框线逃逸 0；fast_gate 8/8 PASS。发布材料 `docs/releases/v2.6.4/`。
 - **v2.6.3 已发布（2026-11-14，历史）**：font sha `2414847b…`；首包撤回/r1 重发；「字」归因已在 v2.6.4 更正为 mapping 选错源框（ERRATA E43），prune 不是根因。
 - 历史基线：**v2.6.2 工程候选**（`work/font/build/KangXiKai-v2.6.2.ttf`，sha `a8bb87d9…`（owner 复核反馈修复 E37 后）；**fast_gate 8/8 PASS**）；**v2.6.2 正式包已出（2026-11-14）**：`release/KangXiKai-v2.6.2/` + `.zip`，font sha `a8bb87d9…`，finalize 17/17 PASS（zip sha 见 `release/RELEASE-INVENTORY.tsv`）；披露阈值：内容 35 / 缺件 165 / empty 1,173 / 框线 0。**v2.6.x = 2.6 系列补丁线**：下一批 **v2.6.5**（BF-61 1,764 框变化 + empty_assign；见 `docs/BACKLOG.md` §10），做不完的计划项顺延 v2.6.6…，不阻塞本系列发版。`release/` 现含 v2.5.8（重构前基线）、v2.6.1（过程版）、**v2.6.2 / v2.6.3 / v2.6.4（正式包）**。
@@ -110,4 +111,4 @@ FONT_BUILD_WORKERS=10 .venv/bin/python scripts/font_build.py \
 - 一个逻辑批次一个 commit；不得 `amend`/`rebase`/`force push`/重写历史；不得 push 保护分支。
 - 示例：`docs(w1): 补根入口四件套与版本源`；body 列 `M-P1-1 M-P1-2 ...` 与验证命令。
 - 本仓已装 commit-msg + pre-commit hook：`bash /Users/wainshine/newAI/yiAgent/scripts/install_hooks.sh /Users/wainshine/newAI/kangxizidian`；hook 不替代人工 review。
-- 本地 `main` commit 仅限业主授权的存量治理轮次（review-1213 / review-1214，D-033）；新编码任务默认 `feat/`/`fix/` 短分支；禁 `push`/`tag`/合 `main`（GIT-08）；本地提交不要求 pull/GitHub CLI（D-032）。
+- 本地 `main` commit 仅限业主授权的存量治理轮次（review-1213 / review-1214 / review-1218，D-033）；新编码任务默认 `feat/`/`fix/` 短分支；禁 `push`/`tag`/合 `main`（GIT-08）；本地提交不要求 pull/GitHub CLI（D-032）。

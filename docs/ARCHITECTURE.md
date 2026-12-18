@@ -83,14 +83,14 @@ kangxizidian/
 | `data/` | 部分 | 参考字表/unicode/认证样本/骨架字体 | 大文件与第三方数据 gitignored；许可文本保留 |
 | `康熙字典/` | 否 | 原始 PDF 扫描件 | 只读输入；不修改、不删除 |
 
-## 3. `scripts/` 分层（2026-11-14 重构后）
+## 3. `scripts/` 分层（2026-11-14 重构后；2026-12-18 复核计数）
 
 > 原则：**顶层 = 现行管线（主进程）**；一次性脚本从开始就放子目录；`_archive/` 只冻结历史、不再日常归档。
 
 ```
 scripts/
-├── *.py                  # 28 个 = 现行管线（构建 / 闸 / 打包 / 复核 / 发布工具）
-├── oneoff/               # 26 个 + README = 一次性脚本（4 组，见 SCRIPTS.md §0.1）
+├── *.py                  # 31 个 = 现行管线（构建 / 闸 / 打包 / 复核 / 发布工具）
+├── oneoff/               # 33 个 + README = 一次性脚本（5 组，见 SCRIPTS.md §0.1）
 ├── provenance/           # 24 个 + README = 数据 provenance（映射/字表/部界历史求解链）
 ├── _archive/             # 141 个 .py + README = 冻结历史（v2.6.2 之前，不再新增）
 └── jobrun.sh             # 后台任务包装（pipefail + EXIT 状态）
@@ -98,8 +98,8 @@ scripts/
 
 | 层 | 数量 | 职责 | 规则 |
 |---|---|---|---|
-| 顶层 `*.py` | 28 | 现行管线：`font_build/font_norm/build_page_geometry/make_block_mapping/page_frames/detect_blocks/precut_masks/fidelity_eval/reffont/make_manifest_from_stats` + 各 gate + `fast_gate/release_gate/font_package/check_release_docs/stamp_version` + `review_sheet/make_round_pack/make_release_extras/release_metrics/make_readme_images` | **禁止** import `oneoff/`、`provenance/`、`_archive/`；改这里会动构建/闸/缓存/绑定 |
-| `oneoff/` | 26 | A 当前真源生成（E30 quad 扩张、E23 同块修复、mapping 重建等）· B 旧修复/诊断链 · C 旧复核/出图 · D 历史配方/实验/维护 | **新增的一次性脚本一律放这里**；可 import `scripts/` 顶层；不参与每次构建 |
+| 顶层 `*.py` | 31 | 现行管线：`font_build/font_norm/build_page_geometry/make_block_mapping/page_frames/detect_blocks/precut_masks/fidelity_eval/reffont/make_manifest_from_stats` + 各 gate + `fast_gate/release_gate/font_package/check_release_docs/stamp_version/release_inventory/verify_release` + `review_sheet/make_round_pack/make_release_extras/release_metrics/make_readme_images/glyph_diff` | **禁止** import `oneoff/`、`provenance/`、`_archive/`；改这里会动构建/闸/缓存/绑定 |
+| `oneoff/` | 33 | A 当前真源生成（E30 quad 扩张、E23 同块修复、mapping 重建等）· B 旧修复/诊断链 · C 旧复核/出图 · D 历史配方/实验/维护 · E 2026-11-14/15 诊断与自测 | **新增的一次性脚本一律放这里**；可 import `scripts/` 顶层；不参与每次构建 |
 | `provenance/` | 24 | mapping/正典序/部界/书眉历史求解链，结果已固化进真源 | 保留不跑、不得删除；**不是死代码** |
 | `_archive/` | 141 | v2.6.2 之前的冻结历史（含被 ERRATA/changesets 引用的审计证据） | 只读；**不再新增**；删缓存可以，删 `.py` 不可以 |
 

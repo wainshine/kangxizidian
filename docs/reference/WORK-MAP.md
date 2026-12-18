@@ -34,8 +34,9 @@
 | v2.4.0–v2.4.22 | **大量修补**（切框/清理/闸，逐类缩小） | `work/lead/*v24xx*.jsonl`（content-loss/repair/scan）；`work/audit-v2419`、`work/audit-v254`；`work/review` 早期核验图 |
 | v2.5.0–v2.5.8 | 结构+材料（2×2 格块/门禁/发布） | `work/lead/mapping_verified_all*.jsonl`、`repair_overlay_v256.jsonl`、`scan_missing/offset_*`、`frame_escape_scan_v258`、`defect-ledger-v258`；`work/font/build` 对应 TTF |
 | v2.6.0 | 架构（切前排除，但 restore 层失败） | `frame_escape_scan_v260`、`precut-restore` 相关 jsonl、`mapping_verified_all40`、`work/review/defect-history-v260` |
-| v2.6.1（当前） | **重构后首版（全量）** | `work/lead/page_geometry.jsonl`、`mapping_block_v270.jsonl`、`work/font/build/manifest_v261.json`、`cache v350`、`work/gates/*`、`work/lead/fast-gate-v261.json`、`work/review/round-001` |
-| 已删除版本 | 元数据留档 | `audit/RELEASE-HISTORY.jsonl`（52 版）+ `audit/release-evidence/`（4 版闸报告+SHA） |
+| v2.6.1（历史） | **重构后首版（全量）** | `work/lead/page_geometry.jsonl`、`mapping_block_v270.jsonl`、`work/font/build/manifest_v261.json`、`cache v350`、`work/gates/*`、`work/lead/fast-gate-v261.json`、`work/review/round-001` |
+| **v2.6.4（当前）** | 修补（字形正确性 + 证据硬化） | `work/lead/mapping_block_v275.jsonl`、`page_geometry.jsonl`、`work/font/build/manifest_v264.json`、`cache/6b61b824_0bf0dfce1496_d70038dd4d52`、`work/lead/fast-gate-v264.json`、`work/review/round-007-v264/` |
+| 已删除版本 | 元数据留档 | `audit/RELEASE-HISTORY.jsonl`（52 版）+ `audit/release-evidence/`（5 版闸报告+SHA） |
 
 **判断「探索 vs 修补」的经验规则**
 - **探索版**：有新的 mapping 目录（`work/map/<新方案>`）、新算法脚本、负结果记录（如渲染模板判别力负结果）；
@@ -48,7 +49,7 @@
 
 1. **不可删**：`work/map`（历史探索）、`work/lead` 的扫描/修复/审计日志、`work/font/build/*.ttf` 与 qa、`work/review`、`work/seq` 正典序/书眉数据、`work/t2/pdf_map.json`；
 2. **可删但记录**（重建成本已知）：
-   - `work/font/build/cache`：按 tag 清理，仅保留 **v350**（当前）+ 需要回归的 tag；清理前统计各 tag 文件数并写入留档；
+   - `work/font/build/cache`：按 `cache_ver` 子目录清理，当前保留 v2.6.4 使用的 `6b61b824_0bf0dfce1496_d70038dd4d52`（`work/font/build/KangXiKai-v2.6.4.build_stats.json` 的 `cache_ver`；17,014 文件）+ 需要回归的历史 tag；平铺 `v350_*` 仅作留档、不是当前缓存；清理前统计各目录文件数并写入留档；
    - `work/t00`、`work/detect2`、`work/paddlex_cache`、`work/uvcache`：可重建；
 3. **每版留档**：清理/发布前生成 `work/lead/version-artifacts-v<ver>.jsonl`：该版涉及的 map/lead/font/review 文件清单 + sha256（大文件可只记路径+大小+mtime）；
 4. 任何删除动作必须先 `--dry-run` 出清单给 owner 确认。

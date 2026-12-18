@@ -13,7 +13,7 @@
   `9740e7aa519873273ccea2d9d021b0a67490cb19f0c9f7195e0ee3c726487214`（17,006 字），
   zip sha 见 `release/RELEASE-INVENTORY.tsv`；finalize 19/19 PASS；「字」mapping 修正 + 古文异体标签 4 字 + BF-61 代码修复（未应用）。
 - **v2.6.3 正式包（2026-11-14）**：`release/KangXiKai-v2.6.3/` + `.zip`；font sha256
-  `6dd473b96e356989959825720354ae8aca6749e6f7e3f7b6aeee1722e959104e`（17,006 字），
+  `2414847b88457ffaee11fa2a2e89e3c456aa14efd867904119f032485b5a360f`（17,006 字；r1，首包 `6dd473b9…` 已撤回，E41），
   zip sha 见 `release/RELEASE-INVENTORY.tsv`；finalize 以包内 `FINALIZE.json` + 包外 detached 为准。
   本批：BF-54 基本区 5 字重定位 + 旧釘框改标 釕；BF-06 扫描侧修复（E40，165→19/20）；T4 证据链；
   content 0/18（基线 v2.6.2）、缺件 19/20、empty_assign 1,172、框线 0。扩展区 6 字与 clean_ink/prune 残余 known-debt。
@@ -45,7 +45,7 @@ owner 2026-11-14 决定范围：BF-54 只处理 Unicode 基本汉字区，扩展
 - empty_assign 1,172：668 个 vol 01–12 有 lattice 半版重跑检测/映射（先 01_0006 L「一」）；
   504 个 vol 00/13 口径待 owner；40 个无 lattice 核对；交付 mapping v272+ 与覆盖重算；
 - 高频缺 23（一/王/法…）与 A1 同批重定位；7 个异体口径字给 owner 结论；
-- 缺口 6,300 策略（BF-41）：headword-only 不补 vs D19 重定位，写入 DECISIONS。
+- 缺口 6,299 策略（BF-41）：headword-only 不补 vs D19 重定位，写入 DECISIONS。
 
 ### B. 口径（需 owner）
 - D23 内容判据：改「源墨保真度」（字形投影 vs 自身 source ink 配准 IoU）+ 基线；

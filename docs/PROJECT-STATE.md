@@ -1,4 +1,4 @@
-# PROJECT-STATE · 项目状态与交接（2026-12-14）
+# PROJECT-STATE · 项目状态与交接（2026-12-18）
 
 > 新会话读这一页即可知道「现在到哪了、什么是真的、下一步干什么」。细节见：
 > `PIPELINE.md`（怎么做）、`WORKFLOW.md`（怎么走流程）、`VERSION-HISTORY.md`（从哪来）、
@@ -29,7 +29,8 @@
 |---|---|---|
 | 当前字体（v2.6.4） | `work/font/build/KangXiKai-v2.6.4.ttf`（sha `9740e7aa…`，17,006 字） | **fast_gate 8/8 PASS**（内容 0、缺件 19/20、empty_assign 1,172 均披露） |
 | **v2.6.4 正式包（本版）** | `release/KangXiKai-v2.6.4/` + `KangXiKai-v2.6.4.zip` | 2026-11-15 发布；finalize 以包内 `FINALIZE.json` + `release/RELEASE-INVENTORY.tsv` 为准 |
-| v2.6.2 正式包（上一版） | `release/KangXiKai-v2.6.2/` + `.zip` | ✅ 2026-11-14 finalize 17/17（font `a8bb87d9…`；内容 35 / 缺件 165 / empty 1,173 / 框线 0 披露） |
+| v2.6.3 正式包（上一版） | `release/KangXiKai-v2.6.3/` + `.zip` | ✅ 2026-11-14 正式包 r1（font `2414847b…`；缺件 19 字/20 组件、empty_assign 1,172 披露） |
+| v2.6.2 正式包（历史） | `release/KangXiKai-v2.6.2/` + `.zip` | ✅ 2026-11-14 finalize 17/17（font `a8bb87d9…`；内容 35 / 缺件 165 / empty 1,173 / 框线 0 披露） |
 | 历史预览包 | `release/_preview/KangXiKai-v2.6.2-preview`（旧证据，b73e9f01 时代） | 已被正式包取代，保留备查 |
 | 发布材料 | `README.md`、`LICENSE`、`OFL.txt`、`docs/reference/RELEASE-METRICS.md`、`docs/releases/v2.6.4/KNOWN-DEBTS.md`、`scripts/templates/README-TEMPLATE.md`、`docs/images/` | 2026-11-15 随 v2.6.4 补齐 |
 | 构建输入·mapping | `work/lead/mapping_block_v275.jsonl`（17,006 字；v274 留档） | 唯一真源 |
@@ -40,11 +41,12 @@
 | 闸报告 | `work/lead/fast-gate-v264.json`、`gate-report-v264.json`、`glyph-frame-gate-v264.json`、`page-geometry-gate-v264.json`、`provenance-gate-v264.json` | 现行（v2.6.4） |
 | 扫描 | `work/lead/missing_scan_v264.jsonl`（19 字/20 组件）、`frame_scan_v264.jsonl`（0） | 带 sidecar 绑定 |
 | 分析数据 | `empty-assign-triage-v262.json`、`content-triage-v262.json`、`content-aspect-analysis-v262.json`、`frame43-triage.json`、`missing-32-triage.json` | CS3 输入（v2.6.2 口径；D23 引用） |
-| 里程碑复核包（第 1 轮） | `work/review/round-003-v262/`（617 变化字/6 类抽样/盲抽 100） | owner 已标注（77 格）→ `review-feedback-v262.json` |
-| **修复验证包（第 2 轮）** | `work/review/round-004-v262fix/`（71 个上轮标注字重渲 + 类样本 + 同种子 100） | E37 修复后待 owner 复看 |
+| 里程碑复核包（v2.6.2 阶段第 1 轮，历史） | `work/review/round-003-v262/`（617 变化字/6 类抽样/盲抽 100） | owner 已标注（77 格）→ `review-feedback-v262.json` |
+| 修复验证包（v2.6.2 阶段第 2 轮，历史） | `work/review/round-004-v262fix/`（71 个上轮标注字重渲 + 类样本 + 同种子 100） | E37 修复后的历史验证包（v2.6.2 已发布；保留备查） |
+| **v2.6.4 复核快照（当前）** | `work/review/round-007-v264/`（01-changes-001.png、02-random100.png、ledger.tsv、owner-freeze.json） | owner 已冻结（2026-11-15，`owner-freeze.json`），随 v2.6.4 包冻结 |
 | 过程包 | `release/KangXiKai-v2.6.1/`（旧 finalize，按现行闸会 FAIL） | 不签收、不重打（ACCEPT） |
-| 重构前基线 | `release/KangXiKai-v2.5.8/`（8 项闸 PASS） | 内容闸基线 |
-| 历史版本 | `audit/RELEASE-HISTORY.jsonl` + `audit/release-evidence/` | 52 版元数据 + 4 版闸证据 |
+| 重构前基线 | `release/KangXiKai-v2.5.8/`（8 项闸 PASS） | 累计披露参照（v2.6.4 内容闸基线为 v2.6.3） |
+| 历史版本 | `audit/RELEASE-HISTORY.jsonl` + `audit/release-evidence/` | 52 版元数据 + 5 版闸证据 |
 
 ## 3. 已知缺陷（按严重度）
 
@@ -59,16 +61,15 @@
 | P1 | mapping 生成链未脚本化（数据+证据保留） | BF-19 长期项 |
 | P1 | 343 页无 content_quad：**对当前字体 0 影响**（无字形落这些页）；真实缺口是 empty_assign | BF-11 已改写为 empty_assign |
 | P1 | 闸契约/材料/归因（BF-10/17/18/44/47/51/49/25/28） | 输出包前必须闭环 |
-| P2 | 文档数字清理（本轮 DATA/PIPELINE/PROJECT-STATE 已刷新；BACKLOG 历史状态快照仍随待办项更新）、脚本 keep/archive 判定、研究项 BF-35、GAN 分桶清单 BF-34 | 随轮次清理 |
+| P2 | 文档数字清理（review-1214/review-1218 已刷新；BACKLOG 历史状态快照仍随待办项更新）、脚本 keep/archive 判定、研究项 BF-35、GAN 分桶清单 BF-34 | 随轮次清理 |
 | ✅ 已解决 | 三闸缺失（BF-01）、同框 2 对（BF-02）、页几何 box 越界 198/360（BF-03/E30）、strip 切后擦（BF-13/E29）、Songti 依赖（BF-14）、字形框线 23→0（E24/E27/E29）、框线逃逸 153→0（E37）、内容 35→18（E31/E37）、缺件 1,200→165（E37 口径变化） | 见 ERRATA E21–E37 |
 
-## 4. 下一步（唯一清单见 `docs/BACKLOG.md` §10）
+## 4. 下一步（唯一清单见 `docs/BACKLOG.md` §10 与 `HANDOVER.md` §2）
 
-1. **CS3-A（进行中）**：empty_assign 668 个 vol 01–12 半版补映射（先 01_0006 L「一」）→ 覆盖/缺口重算；00/13 口径待 owner；
-2. **CS3-B（v2.6.3）**：缺件 165 已完成构建侧插桩（E40：主因=扫描侧 fail-open，修复后重扫 19/20）→ 剩余 17 prune_loss+5 clean_ink_loss+3 scan 残差待类级修/披露；
-3. **D23 owner 决策**：内容判据（源墨保真度）→ 里程碑内容硬条件口径；
-4. **CS4/CS5**：高频缺 23、隔离 9、100 字签核、锚点、精度披露、DATA 许可；
-5. 以上归零/披露后 → 里程碑严格全闸 → 复核包 → `font_package` → `release_gate finalize` → 冻结。
+1. **v2.6.5 候选池**：D23 内容判据（待 owner）→ BF-61 mapping 生成器 dry-run 对账（1,764 框变化，全量重生成前置）→ empty_assign 668 半版检测/映射（先 01_0006 L「一」）；00/13 卷口径待 owner；
+2. **发布凭证待 owner**：tag v2.6.2/3/4 lightweight 处置（VER-12）、v2.6.4 发布台账登记与冻结记录勘误（REL-01/REL-03）；下一版按 REL-01 三件套与 annotated tag 准备；
+3. **里程碑硬条件**：高频缺 23、隔离 9 字、100 字签核、09–11/13 卷锚点、标签精度、DATA 许可；
+4. 以上归零/披露后 → 里程碑严格全闸 → 复核包 → `font_package` → `release_gate finalize` → 冻结。
 
 ## 5. 如何独立审计（不信任任何人写下的数字）
 

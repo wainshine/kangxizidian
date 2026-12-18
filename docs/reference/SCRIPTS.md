@@ -1,7 +1,7 @@
 # SCRIPTS 清单 · 代码梳理与「旧方法是否更优」评估（v2.5.6 基线，2026-11-12 注记）
 
-> **时效注记（2026-11-14，v2.6.2 正式发布后；2026-12-13 review-1213、2026-12-14 review-1214 复核）**：本文正文 §1–§5 写于 v2.5.6，作为历史梳理保留；
-> 现行数量与分类见下方 **§0.1/§0.2（2026-12-13 实测）**。现行管线为 v2.6.4（`docs/PIPELINE.md`）。
+> **时效注记（2026-11-14，v2.6.2 正式发布后；2026-12-13 review-1213、2026-12-14 review-1214、2026-12-18 review-1218 复核）**：本文正文 §1–§5 写于 v2.5.6，作为历史梳理保留；
+> 现行数量与分类见下方 **§0.1/§0.2（2026-12-18 实测）**。现行管线为 v2.6.4（`docs/PIPELINE.md`）。
 > 范围：`scripts/` 全部 `.py`（含 `scripts/_archive/`）
 > 结论口径：**已解决 / 部分解决 / 未解决 / 待评估**；「更优」必须给出可复现的 A/B 方案与验收线，不靠直觉。
 
@@ -13,7 +13,7 @@
 ```
 scripts/
 ├── *.py                     # 现行管线（主进程）31 个，见下表
-├── oneoff/                  # 一次性脚本 26 个 + README（数据真源生成、旧修复链、旧复核、历史配方）
+├── oneoff/                  # 一次性脚本 33 个 + README（数据真源生成、旧修复链、旧复核、历史配方、诊断/自测）
 ├── provenance/              # 数据 provenance 24 个 + README（mapping/字表/部界历史求解链，保留不跑）
 └── _archive/                # 冻结历史 141 个 .py + README（v2.6.2 之前、不再新增）
 ```
@@ -34,7 +34,7 @@ scripts/
 | 闸编排/发布 | `fast_gate release_gate font_package check_release_docs stamp_version release_inventory verify_release` |
 | 复核/发布材料 | `review_sheet make_round_pack make_release_extras release_metrics make_readme_images glyph_diff` |
 
-### 0.1.2 一次性脚本（`scripts/oneoff/`，26）
+### 0.1.2 一次性脚本（`scripts/oneoff/`，33）
 
 | 分组 | 脚本 | 状态 |
 |---|---|---|
@@ -42,6 +42,7 @@ scripts/
 | B 旧修复/诊断链 | `refgate refgate2 refgate2_scan refgate_clean scan_aspect scan_distort scan_offset repair_missing_chars repair_all_missing repair_offset repair_frame_escape` | 被 `scan_missing_parts` + 内容/缺件闸取代 |
 | C 旧复核/出图 | `owner_review_sheet owner_review_color owner_defect_sheet regenerate_sheets page_artifacts` | 被 `review_sheet + make_round_pack` 取代 |
 | D 历史配方/实验/维护 | `build_release probe_strip_border make_repair_overlay`（禁用）`cleanup_releases cleanup_work` | 历史/维护 |
+| E 2026-11-14/15 增补（诊断/自测） | `apply_bf54_relocations` · `bf06_scan_variant_candidates` · `diag_missing_stage` · `deepseek_ocr_pages` · `detect_guwen_local` · `test_finalize_atomic` · `test_release_evidence` | BF-54/BF-06/T4 一次性诊断、OCR 审计与发布自测；不参与现行构建 |
 
 ### 0.1.3 数据 provenance（`scripts/provenance/`，24）
 

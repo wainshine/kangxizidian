@@ -8,10 +8,11 @@
 | `FRAME-ESCAPE-APPROACH-CORRECTION.md` | 框线修复方法纠正：切前排除 vs 切后擦除 |
 | `RELEASE-CLEANUP-PLAN.md` | release/ 版本梳理与清理记录（已执行：2.6GB→175MB） |
 | `RELEASE-HISTORY.jsonl` | 52 个历史版本的元数据留档（删除前导出） |
-| `release-evidence/` | 4 个曾通过闸历史版本的 gate-report 与 SHA256SUMS |
+| `release-evidence/` | 5 个曾通过闸历史版本的 gate-report 与 SHA256SUMS（2.5.6/2.5.7/2.5.8/2.6.0/2.6.1，共 10 个文件） |
 | `r01/` | W1 整改回执（2026-12-01；`RCPT-KX-20261201-01`，历史轮次不覆盖） |
 | `review-1213/` | review-1213 自服务自审回执（2026-12-13；`RCPT-KX-20261213-01`；自审，不替代 L2） |
 | `review-1214/` | review-1214 自服务自审回执（2026-12-14；`RCPT-KX-20261214-01`；自审，不替代 L2） |
+| `review-1218/` | review-1218 自服务自审回执（2026-12-18；`RCPT-KX-20261218-01`；自审，不替代 L2） |
 
 ## 历史归档（不改写）
 - `_history/`：所有 AUDIT-REPORT / AUDIT-RESPONSE / AUDIT-REBUTTAL / AUDIT-SELF-v* / 核验台账 / 旧计划等（51 个文件），
