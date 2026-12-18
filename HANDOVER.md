@@ -6,6 +6,7 @@
 > audit-round：`review-1218`｜audit-baseline：`audit/review-1214/AUDIT-RECEIPT.md`（上一轮回执；本轮开工 HEAD `eea19e7`）
 > known_gaps：D23 内容判据待 owner；empty_assign 1,172；缺件 19 字/20 组件；隔离 9 字；100 字签核；09–11/13 卷锚点；DATA 许可细节；tag v2.6.2/3/4 非 annotated（待业主）；`registry/releases.yaml` 未登记 v2.6.4（治理侧只读）；v2.6.4 发布记录冻结缺三件套（待业主）
 > 关联：[README](./README.md)、[project.md](./project.md)、[CHANGELOG](./CHANGELOG.md)、[CONTRACTS](./CONTRACTS.md)、[AGENTS](./AGENTS.md)、[review-1218 回执](./audit/review-1218/AUDIT-RECEIPT.md)、[review-1214 回执](./audit/review-1214/AUDIT-RECEIPT.md)、[review-1213 回执](./audit/review-1213/AUDIT-RECEIPT.md)、[W1 回执](./audit/r01/AUDIT-RECEIPT.md)
+> 回执：`RCPT-KX-20261218-01`（`audit/review-1218/AUDIT-RECEIPT.md`，与本文件同提交落盘）。
 
 ## 1. 状态快照
 
